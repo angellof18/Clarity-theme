@@ -40,10 +40,18 @@ group { name: "elm/ctxpopup/bg/default";
 }
 
 group { name: "elm/ctxpopup/base/default";
+   images.image: "win_rounded_small.png" COMP;
    parts {
-      part { name: "base"; type: RECT;
+      part { name: "base"; type: IMAGE;
          clip_to: "clip";
+         scale: 1;
          description { state: "default" 0.0;
+            image.normal: "win_rounded_small.png";
+            image.border: 5 5 5 5;
+            image.border_scale: 1;
+            image.border_scale_by: 1.0;
+            image.middle: SOLID;
+            fill.smooth: 0;
             color_class: "/dim/normal/ctxpopup";
          }
       }

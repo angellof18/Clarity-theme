@@ -96,8 +96,9 @@ I160("i-efm-flatpak", "efm-flatpak")
 I160("i-efm-certificate", "efm-certificate")
 I160("i-efm-pgp", "efm-pgp")
 I160("i-efm-keepass", "efm-keepass")
-I160("i-update", "update")
 
+I160("i-update", "update")
+I160("i-update-refresh", "update-refresh")
 ///////////////////////////////////////////////////////////////////////////////
 
 // smaller monocrhome icons

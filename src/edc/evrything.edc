@@ -1089,9 +1089,14 @@ group { name: "e/modules/everything/thumbview/main/scrollframe";
 }
 
 group { name: "e/modules/everything/thumbview/item/thumb";
+   images.image: "win_rounded.png" COMP;
    parts {
-      part { name: "sel_base"; type: RECT; mouse_events: 0;
+      part { name: "sel_base"; type: IMAGE; mouse_events: 0;
          description { state: "default" 0.0;
+            image.normal: "win_rounded.png";
+            image.border: 12 12 12 12;
+            image.middle: SOLID;
+            fill.smooth: 0;
             color_class: "/bg/selected/everything/list/item";
             visible: 0;
          }

@@ -1,68 +1,124 @@
 #!/bin/sh
+# Compila el tema Clarity (Enlightenment).
+# Uso: ./build.sh [-d|-l|-b] [-r] [-logo NOMBRE] [-w] [-h]
 
+# ---------------------------------------------------------------------------
 # Valores por defecto (Dark y default_shelf)
+# ---------------------------------------------------------------------------
 BASE_NAME="Clarity-Dark"
-COLOR_SOURCE="src/variants/colorclasses/colorclasses_dark.edc"
-WALLPAPER="src/variants//wallpaper/wallpaper_dark.png"
+VARIANT="dark"
 SHELF_SOURCE="src/variants/shelf/default_shelf.edc"
 ROUNDED_SUFFIX=""
+LOGO=""
+COPY_WALLPAPERS=0
 
+LOGOS_DIR="src/variants/logos"
+LOGOS_VALIDOS="debian fedora arch mageia ubuntu"
+
+# ---------------------------------------------------------------------------
+# Funciones
+# ---------------------------------------------------------------------------
+uso() {
+    cat <<USO
+Uso: $0 [opciones]
+
+Variante de color (por defecto: -d):
+  -d, -dark          Clarity-Dark
+  -l, -light         Clarity-Light
+  -b, -black         Clarity-Black
+
+Opciones:
+  -r, -rounded       Usa el shelf redondeado (agrega "-Rounded" al nombre)
+  -logo NOMBRE       Logo del boton de inicio: $LOGOS_VALIDOS
+                     (copia $LOGOS_DIR/NOMBRE.png a src/m_logo.png)
+  -w, -wallpapers    Copia backgrounds/wallpaper-*.jpg a ~/.e/e/backgrounds
+  -h, -help          Muestra esta ayuda
+
+Ejemplo: $0 -b -r -logo debian
+USO
+}
+
+error() {
+    echo "Error: $1" >&2
+    exit 1
+}
+
+es_logo_valido() {
+    for l in $LOGOS_VALIDOS; do
+        [ "$1" = "$l" ] && return 0
+    done
+    return 1
+}
+
+# ---------------------------------------------------------------------------
 # Parsear argumentos
-for arg in "$@"; do
-    case "$arg" in
-        -l|-light)
-            BASE_NAME="Clarity-Light"
-            COLOR_SOURCE="src/variants/colorclasses/colorclasses_light.edc"
-	        WALLPAPER="src/variants/wallpaper/wallpaper_light.png"
-            shift
-            ;;
-        -d|-dark)
-            BASE_NAME="Clarity-Dark"
-            COLOR_SOURCE="src/variants/colorclasses/colorclasses_dark.edc"
-    	    WALLPAPER="src/variants/wallpaper/wallpaper_dark.png"
-            shift
-            ;;
-        -b|-black)
-            BASE_NAME="Clarity-Black"
-            COLOR_SOURCE="src/variants/colorclasses/colorclasses_black.edc"
-    	    WALLPAPER="src/variants/wallpaper/wallpaper_black.png"
-            shift
-            ;;
+# ---------------------------------------------------------------------------
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -l|-light)      BASE_NAME="Clarity-Light"; VARIANT="light" ;;
+        -d|-dark)       BASE_NAME="Clarity-Dark";  VARIANT="dark"  ;;
+        -b|-black)      BASE_NAME="Clarity-Black"; VARIANT="black" ;;
         -r|-rounded)
             SHELF_SOURCE="src/variants/shelf/rounded_shelf.edc"
             ROUNDED_SUFFIX="-Rounded"
+            ;;
+        -w|-wallpapers) COPY_WALLPAPERS=1 ;;
+        -logo|--logo)
+            [ -n "$2" ] || { uso; error "-logo necesita un nombre ($LOGOS_VALIDOS)"; }
+            LOGO="$2"
             shift
             ;;
-        -w|-wallpapers)
-            cp backgrounds/wallpaper-*.jpg ~/.e/e/backgrounds
-	 echo "Copying wallpapers on ~/.e/e/backgrounds"
-            shift
-            ;;
+        -logo=*|--logo=*) LOGO="${1#*=}" ;;
+        -h|-help|--help)  uso; exit 0 ;;
+        *)                uso; error "opcion desconocida: $1" ;;
     esac
+    shift
 done
 
-# Construir el nombre final del archivo combinando el tema y el sufijo opcional
+# ---------------------------------------------------------------------------
+# Rutas derivadas
+# ---------------------------------------------------------------------------
+COLOR_SOURCE="src/variants/colorclasses/colorclasses_${VARIANT}.edc"
+WALLPAPER="src/variants/wallpaper/wallpaper_${VARIANT}.png"
 OUTPUT="${BASE_NAME}${ROUNDED_SUFFIX}.edj"
 
-# Copiar el archivo de colorclasses correspondiente al destino esperado por default.edc
-if [ -f "$COLOR_SOURCE" ]; then
-    cp "$COLOR_SOURCE" src/colorclasses.edc
-    cp "$WALLPAPER" src/m_wallpaper.png
-else
-    echo "Error: No se encuentra el archivo de colores $COLOR_SOURCE"
-    exit 1
+# ---------------------------------------------------------------------------
+# Validaciones
+# ---------------------------------------------------------------------------
+[ -f "$COLOR_SOURCE" ] || error "No se encuentra el archivo de colores $COLOR_SOURCE"
+[ -f "$WALLPAPER" ]    || error "No se encuentra el wallpaper $WALLPAPER"
+[ -f "$SHELF_SOURCE" ] || error "No se encuentra el archivo de shelf $SHELF_SOURCE"
+
+if [ -n "$LOGO" ]; then
+    es_logo_valido "$LOGO" || error "logo desconocido '$LOGO' (opciones: $LOGOS_VALIDOS)"
+    [ -f "$LOGOS_DIR/$LOGO.png" ] || error "No se encuentra $LOGOS_DIR/$LOGO.png"
 fi
 
-# Copiar el shelf correspondiente (por defecto o redondeado)
-if [ -f "$SHELF_SOURCE" ]; then
-    cp "$SHELF_SOURCE" src/edc/shelf.edc
-    echo "Usando shelf: $SHELF_SOURCE"
-else
-    echo "Error: No se encuentra el archivo de shelf $SHELF_SOURCE"
-    exit 1
+# ---------------------------------------------------------------------------
+# Preparar archivos
+# ---------------------------------------------------------------------------
+cp "$COLOR_SOURCE" src/colorclasses.edc || error "no se pudo copiar $COLOR_SOURCE"
+cp "$WALLPAPER" src/m_wallpaper.png     || error "no se pudo copiar $WALLPAPER"
+
+cp "$SHELF_SOURCE" src/edc/shelf.edc    || error "no se pudo copiar $SHELF_SOURCE"
+echo "Usando shelf: $SHELF_SOURCE"
+
+if [ -n "$LOGO" ]; then
+    cp "$LOGOS_DIR/$LOGO.png" src/m_logo.png || error "no se pudo copiar el logo $LOGO"
+    echo "Usando logo: $LOGOS_DIR/$LOGO.png"
 fi
 
+if [ "$COPY_WALLPAPERS" -eq 1 ]; then
+    mkdir -p "$HOME/.e/e/backgrounds"
+    cp backgrounds/wallpaper-*.jpg "$HOME/.e/e/backgrounds" || error "no se pudieron copiar los wallpapers"
+    echo "Wallpapers copiados en ~/.e/e/backgrounds"
+fi
+
+# ---------------------------------------------------------------------------
 # Compilar el tema
-edje_cc -id src -fd src -sd src src/default.edc -o "$OUTPUT"
-
-echo "¡Tema compilado con éxito: $OUTPUT!"
+# ---------------------------------------------------------------------------
+if edje_cc -id src -fd src -sd src src/default.edc -o "$OUTPUT"; then
+    echo "¡Tema compilado con éxito: $OUTPUT!"
+else
+    error "fallo la compilacion de $OUTPUT"
+fi

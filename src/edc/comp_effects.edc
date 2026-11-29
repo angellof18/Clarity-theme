@@ -591,10 +591,13 @@ group { name: "e/comp/effects/iconify/default";
 
             st = getarg(2);
 
-            if (st == 1)
+            if (st == 1) {
               set_state(PART:"mover", "custom", 0.0);
-            else
+              set_state(PART:"fade", "faded", 0.0);
+            } else {
               set_state(PART:"mover", "default", 0.0);
+              set_state(PART:"fade", "default", 0.0);
+            }
          } else if ((type == MSG_INT_SET) && (id == 1)) {
             // border geom[4] / destination[4]
             new x, y, w, h;
@@ -619,6 +622,26 @@ group { name: "e/comp/effects/iconify/default";
          }
       }
    }
+   parts {
+      /* Desvanecimiento (estilo Fluent / Material): la ventana se encoge hacia
+         el icono mientras se desvanece, y al restaurar aparece creciendo. */
+      part { name: "fade"; type: RECT; mouse_events: 0;
+         insert_after: "mover";
+         description { state: "default" 0.0;
+            rel1.to: "mover";
+            rel1.offset: -40 -40;
+            rel2.to: "mover";
+            rel2.offset: 40 40;
+            color: 255 255 255 255; // no cc
+         }
+         description { state: "faded" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 0; // no cc
+         }
+      }
+      part { name: "e.swallow.content"; clip_to: "fade";
+      }
+   }
    programs {
       program {
          name: "show"; //iconify
@@ -626,7 +649,7 @@ group { name: "e/comp/effects/iconify/default";
          source: "e";
          filter: "mover" "default";
          action: STATE_SET "custom" 0.0;
-         transition: DECELERATE_FACTOR 0.28 3 USE_DURATION_FACTOR 1 CURRENT;
+         transition: SINUSOIDAL 0.18 USE_DURATION_FACTOR 1 CURRENT;
          target: "mover";
          after: "done";
       }
@@ -636,9 +659,27 @@ group { name: "e/comp/effects/iconify/default";
          source: "e";
          filter: "mover" "custom";
          action: STATE_SET "default" 0.0;
-         transition: DECELERATE_FACTOR 0.25 3 USE_DURATION_FACTOR 1 CURRENT;
+         transition: DECELERATE 0.13 USE_DURATION_FACTOR 1 CURRENT;
          target: "mover";
          after: "done";
+      }
+      program {
+         name: "show_fade"; //iconify
+         signal: "e,action,go";
+         source: "e";
+         filter: "fade" "default";
+         action: STATE_SET "faded" 0.0;
+         transition: SINUSOIDAL 0.14 USE_DURATION_FACTOR 1 CURRENT;
+         target: "fade";
+      }
+      program {
+         name: "hide_fade"; //uniconify
+         signal: "e,action,go";
+         source: "e";
+         filter: "fade" "faded";
+         action: STATE_SET "default" 0.0;
+         transition: DECELERATE 0.08 USE_DURATION_FACTOR 1 CURRENT;
+         target: "fade";
       }
       program {
          name: "stop";
@@ -647,6 +688,8 @@ group { name: "e/comp/effects/iconify/default";
          action: ACTION_STOP;
          target: "show";
          target: "hide";
+         target: "show_fade";
+         target: "hide_fade";
       }
       program {
          name: "done";

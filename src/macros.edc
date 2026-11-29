@@ -191,6 +191,17 @@
 // ventana, lo que cubre los 4 cuadros de las esquinas redondeadas.
 // El parametro _before se ignora (se conserva para compatibilidad).
 #define WIN_SHAD_RI(_to, _clip, _img, _l, _r, _t, _b, _scale, _rad, _before) \
+   part { type: RECT; name: "_shin"; mouse_events: 0; \
+      clip_to: _clip; \
+      description { state: "default" 0.0; \
+         rel.to: _clip; \
+         color: 255 255 255 255; \
+      } \
+      description { state: "fade" 0.0; \
+         inherit: "default" 0.0; \
+         color: 255 255 255 0; \
+      } \
+   } \
    part { type: RECT; name: "_shcl1"; \
       scale: 1; clip_to: _clip; \
       description { state: "default" 0.0; \
@@ -212,7 +223,7 @@
       } \
    } \
    part { type: RECT; name: "_shcl3"; \
-      scale: 1; clip_to: _clip; \
+      scale: 1; clip_to: "_shin"; \
       description { state: "default" 0.0; \
          rel.to: _to; \
          rel1.offset: (-_l) 0; \
@@ -222,7 +233,7 @@
       } \
    } \
    part { type: RECT; name: "_shcl4"; \
-      scale: 1; clip_to: _clip; \
+      scale: 1; clip_to: "_shin"; \
       description { state: "default" 0.0; \
          rel.to: _to; \
          rel1.offset: (-_rad) 0; \

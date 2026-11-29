@@ -340,6 +340,10 @@ group { name:"e/modules/tasks/item";
          target: "normal_clip";
          target: "focused_clip";
          target: "iconic_clip";
+      }
+      program { signal: "state,default"; source: "int";
+         action: STATE_SET "default" 0.0;
+         transition: SINUSOIDAL 0.25 USE_DURATION_FACTOR 1;
          target: "base";
       }
       program { signal: "state,default"; source: "int";
@@ -351,6 +355,10 @@ group { name:"e/modules/tasks/item";
          target: "normal_clip";
          target: "focused_clip";
          target: "iconic_clip";
+      }
+      program { signal: "state,focused"; source: "int";
+         action: STATE_SET "focused" 0.0;
+         transition: SINUSOIDAL 0.25 USE_DURATION_FACTOR 1;
          target: "base";
       }
       program { signal: "state,focused"; source: "int";
@@ -362,6 +370,10 @@ group { name:"e/modules/tasks/item";
          target: "normal_clip";
          target: "focused_clip";
          target: "iconic_clip";
+      }
+      program { signal: "state,iconic"; source: "int";
+         action: STATE_SET "iconic" 0.0;
+         transition: SINUSOIDAL 0.25 USE_DURATION_FACTOR 1;
          target: "base";
       }
       program { signal: "state,iconic"; source: "int";

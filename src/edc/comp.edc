@@ -352,7 +352,7 @@ group { name: "e/comp/frame/default";
       program { name: "visible_on";
          signal: "e,state,visible"; source: "e";
          action: STATE_SET "visible" 0.0;
-         transition: DECELERATE 0.15 USE_DURATION_FACTOR 1;
+         transition: DECELERATE_FACTOR 0.2 2 USE_DURATION_FACTOR 1;
          targets: "clipper" "shower";
          sequence {
              action: SIGNAL_EMIT "e,action,show,done" "e";
@@ -369,7 +369,7 @@ group { name: "e/comp/frame/default";
       program { name: "visible_off";
          signal: "e,state,hidden"; source: "e";
          action: STATE_SET "default" 0.0;
-         transition: DECELERATE 0.30 USE_DURATION_FACTOR 1;
+         transition: ACCELERATE_FACTOR 0.15 2 USE_DURATION_FACTOR 1;
          targets: "clipper" "shower";
          sequence {
              action: SIGNAL_EMIT "e,action,hide,done" "e";
@@ -607,6 +607,40 @@ group { name: "e/comp/frame/menu";
       }
    }
    programs {
+      program { name: "visible_on";
+         signal: "xxx";
+      }
+      program { name: "visible_off";
+         signal: "xxx";
+      }
+      program { name: "orig_on";
+         signal: "e,state,visible"; source: "e";
+         action: STATE_SET "visible" 0.0;
+         transition: DECELERATE 0.15 USE_DURATION_FACTOR 1;
+         targets: "clipper" "shower";
+         sequence {
+             action: SIGNAL_EMIT "e,action,show,done" "e";
+         }
+      }
+      program { name: "orig_stop_off";
+         signal: "e,state,visible"; source: "e";
+         action: ACTION_STOP;
+         target: "orig_off";
+      }
+      program { name: "orig_off";
+         signal: "e,state,hidden"; source: "e";
+         action: STATE_SET "default" 0.0;
+         transition: DECELERATE 0.30 USE_DURATION_FACTOR 1;
+         targets: "clipper" "shower";
+         sequence {
+             action: SIGNAL_EMIT "e,action,hide,done" "e";
+         }
+      }
+      program { name: "orig_stop_on";
+         signal: "e,state,hidden"; source: "e";
+         action: ACTION_STOP;
+         target: "orig_on";
+      }
       program { name: "shin_off1";
          signal: "e,state,visible"; source: "e";
          action: STATE_SET "fade" 0.0;
@@ -659,6 +693,40 @@ group { name: "e/comp/frame/everything";
       }
    }
    programs {
+      program { name: "visible_on";
+         signal: "xxx";
+      }
+      program { name: "visible_off";
+         signal: "xxx";
+      }
+      program { name: "orig_on";
+         signal: "e,state,visible"; source: "e";
+         action: STATE_SET "visible" 0.0;
+         transition: DECELERATE 0.15 USE_DURATION_FACTOR 1;
+         targets: "clipper" "shower";
+         sequence {
+             action: SIGNAL_EMIT "e,action,show,done" "e";
+         }
+      }
+      program { name: "orig_stop_off";
+         signal: "e,state,visible"; source: "e";
+         action: ACTION_STOP;
+         target: "orig_off";
+      }
+      program { name: "orig_off";
+         signal: "e,state,hidden"; source: "e";
+         action: STATE_SET "default" 0.0;
+         transition: DECELERATE 0.30 USE_DURATION_FACTOR 1;
+         targets: "clipper" "shower";
+         sequence {
+             action: SIGNAL_EMIT "e,action,hide,done" "e";
+         }
+      }
+      program { name: "orig_stop_on";
+         signal: "e,state,hidden"; source: "e";
+         action: ACTION_STOP;
+         target: "orig_on";
+      }
       program { name: "shin_off1";
          signal: "e,state,visible"; source: "e";
          action: STATE_SET "fade" 0.0;

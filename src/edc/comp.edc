@@ -606,6 +606,29 @@ group { name: "e/comp/frame/menu";
          }
       }
    }
+   programs {
+      program { name: "shin_off1";
+         signal: "e,state,visible"; source: "e";
+         action: STATE_SET "fade" 0.0;
+         target: "_shin";
+      }
+      program { name: "shin_on";
+         signal: "e,state,visible"; source: "e";
+         in: 0.2 0.0;
+         action: STATE_SET "default" 0.0;
+         target: "_shin";
+      }
+      program { name: "shin_off2";
+         signal: "e,state,hidden"; source: "e";
+         action: ACTION_STOP;
+         target: "shin_on";
+         after: "shin_off3";
+      }
+      program { name: "shin_off3";
+         action: STATE_SET "fade" 0.0;
+         target: "_shin";
+      }
+   }
 }
 
 group { name: "e/comp/frame/everything";
@@ -636,6 +659,27 @@ group { name: "e/comp/frame/everything";
       }
    }
    programs {
+      program { name: "shin_off1";
+         signal: "e,state,visible"; source: "e";
+         action: STATE_SET "fade" 0.0;
+         target: "_shin";
+      }
+      program { name: "shin_on";
+         signal: "e,state,visible"; source: "e";
+         in: 0.2 0.0;
+         action: STATE_SET "default" 0.0;
+         target: "_shin";
+      }
+      program { name: "shin_off2";
+         signal: "e,state,hidden"; source: "e";
+         action: ACTION_STOP;
+         target: "shin_on";
+         after: "shin_off3";
+      }
+      program { name: "shin_off3";
+         action: STATE_SET "fade" 0.0;
+         target: "_shin";
+      }
       program { name: "focusbounce";
          signal: "xxx";
       }

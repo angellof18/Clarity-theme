@@ -648,8 +648,9 @@ group { name: "e/comp/frame/menu";
       }
       program { name: "shin_on";
          signal: "e,state,visible"; source: "e";
-         in: 0.2 0.0;
+         in: 0.08 0.0;
          action: STATE_SET "default" 0.0;
+         transition: SINUSOIDAL 0.22 USE_DURATION_FACTOR 1;
          target: "_shin";
       }
       program { name: "shin_off2";
@@ -734,8 +735,9 @@ group { name: "e/comp/frame/everything";
       }
       program { name: "shin_on";
          signal: "e,state,visible"; source: "e";
-         in: 0.2 0.0;
+         in: 0.08 0.0;
          action: STATE_SET "default" 0.0;
+         transition: SINUSOIDAL 0.22 USE_DURATION_FACTOR 1;
          target: "_shin";
       }
       program { name: "shin_off2";

@@ -736,9 +736,9 @@ color_classes {
   color_class { name: "/fg/normal/gadgets/tasks/focused";
       color:  255  255  255 255; }
   color_class { name: "/bg/normal/gadgets/tasks/base/iconified";
-      color:  152  152  152 125; }
+      color:  200  200  200 230; }
   color_class { name: "/bg/normal/gadgets/tasks/base/normal";
-      color:  152  152  152 125; }
+      color:  200  200  200 230; }
   color_class { name: "/bg/normal/gadgets/tasks/base/focused";
       color:  55  132  222 255; }
   color_class { name: "/fg/normal/separator";
@@ -746,7 +746,7 @@ color_classes {
   color_class { name: "/fg/normal/gadgets/tasks/text/focused";
       color:  255  255  255 255; }
   color_class { name: "/bg/normal/gadgets/pager/desk";
-      color:  152  152  152 125; }
+      color:  200  200  200 230; }
   color_class { name: "/bg-alt/normal/list/item";
       color:  252  252  252 255; }
   color_class { name: "/shadow/normal/frame";
@@ -876,7 +876,7 @@ color_classes {
    color_class { name: ":shadow";
       color:   0   0   0 32; }
    color_class { name: ":shadow-selected";
-      color:   0   0   0 40; }
+      color:   0   0   0 51; }
    color_class { name: ":shadow-disabled";
       color:   0   0   0  64; }
    color_class { name: ":outline";

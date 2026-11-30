@@ -643,7 +643,7 @@ color_classes {
 // sharing that specific cc.
 ///////////////////////////////////////////////////////////////////////////////
    color_class { name: "/bg/normal/border";
-      color:  60  60  60 255; }
+      color:  43  43  43 255; }
    color_class { name: "/bg/normal/button";
       color:  50  50  50 255; }
    color_class { name: "/bg/normal/check/base";
@@ -673,7 +673,7 @@ color_classes {
    color_class { name: "/bg/normal/radio/base";
       color:  50  50  50 255; }
    color_class { name: "/bg/normal/titlebar";
-      color:  60  60  60 255; }
+      color:  43  43  43 255; }
    color_class { name: "/bg/pressed/button";
       color:  88  88  88 255; }
    color_class { name: "/bg/pressed/gadgets/tasks/base";
@@ -707,7 +707,7 @@ color_classes {
    color_class { name: "/fg/normal/grid/item/fileman/desktop";
       color:  249  249  249 255; }
    color_class { name: "/bg/normal/border/resize";
-      color:  43  43  43 0; }
+      color:  32  32  32 255; }
    color_class { name: "/bg/normal/notification";
       color:  50  50  50 255; }
    color_class { name: "/fg/normal/gadgets/forecasts/temperature";
@@ -739,6 +739,12 @@ color_classes {
       color:  40  40  40 255; }
   color_class { name: "/shadow/normal/frame";
       color:  40  40  40 0; }
+   color_class { name: "/bg/normal/border/move";
+      color:  32  32  32 255; }
+  color_class { name: "/bg/normal/hoversel";
+      color:  45  45  45 255; }
+  color_class { name: "/dim/normal/ctxpopup";
+      color:  43  43  43 255; }
 
 
    color_class { name: ":bg";
@@ -854,7 +860,7 @@ color_classes {
    color_class { name: ":shadow";
       color:   0   0   0 32; }
    color_class { name: ":shadow-selected";
-      color:   255   255   255 51; }
+      color:   0   0   0 40; }
    color_class { name: ":shadow-disabled";
       color:   0   0   0  64; }
    color_class { name: ":outline";

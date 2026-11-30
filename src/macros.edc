@@ -8,6 +8,8 @@
    min: _WIDTH _HEIGHT; max: _WIDTH _HEIGHT; fixed: 1 1;
 
 #define SHELFPAD 3
+// Margen transparente alrededor de cada menu (separa los submenus del menu padre)
+#define MENU_GAP 2
 #define ICMIN 15
 #define RSZCOL  0 0 0 0
 #define RSZCOL2 0 0 0 0
@@ -186,9 +188,9 @@
    }
 
 // Variante para grupos que HEREDAN de otro (menu, everything en comp.edc).
-// No agrega partes nuevas (edje no permite insertar varias partes en la misma
-// parte): extiende las franjas izquierda y derecha _rad px hacia dentro de la
-// ventana, lo que cubre los 4 cuadros de las esquinas redondeadas.
+// Dibuja la sombra como UNA sola pieza (la imagen completa, con sus esquinas
+// redondeadas y sin cortes ni costuras) y desactiva las 3 franjas heredadas.
+// "_shin" permite hacer aparecer la sombra de forma gradual.
 // El parametro _before se ignora (se conserva para compatibilidad).
 #define WIN_SHAD_RI(_to, _clip, _img, _l, _r, _t, _b, _scale, _rad, _before) \
    part { type: RECT; name: "_shin"; mouse_events: 0; \
@@ -202,57 +204,20 @@
          color: 255 255 255 0; \
       } \
    } \
-   part { type: RECT; name: "_shcl1"; \
-      scale: 1; clip_to: _clip; \
-      description { state: "default" 0.0; \
-         rel.to: _to; \
-         rel1.offset: (-_l) (-_t); \
-         rel2.offset: (_r-1) -1; \
-         rel2.relative: 1.0 0.0; \
-         offscale; \
-      } \
-   } \
-   part { type: RECT; name: "_shcl2"; \
-      scale: 1; clip_to: _clip; \
-      description { state: "default" 0.0; \
-         rel.to: _to; \
-         rel1.offset: (-_l) 0; \
-         rel1.relative: 0.0 1.0; \
-         rel2.offset: (_r-1) (_b-1); \
-         offscale; \
-      } \
-   } \
-   part { type: RECT; name: "_shcl3"; \
-      scale: 1; clip_to: "_shin"; \
-      description { state: "default" 0.0; \
-         rel.to: _to; \
-         rel1.offset: (-_l) 0; \
-         rel2.offset: (_rad-1) -1; \
-         rel2.relative: 0.0 1.0; \
-         offscale; \
-      } \
-   } \
-   part { type: RECT; name: "_shcl4"; \
-      scale: 1; clip_to: "_shin"; \
-      description { state: "default" 0.0; \
-         rel.to: _to; \
-         rel1.offset: (-_rad) 0; \
-         rel1.relative: 1.0 0.0; \
-         rel2.offset: (_r-1) -1; \
-         offscale; \
-      } \
-   } \
    part { name: "_sh1"; mouse_events: 0; \
-      SHAD(_to, "_shcl1", _img, _l, _r, _t, _b, _scale) \
+      SHAD(_to, "_shin", _img, _l, _r, _t, _b, _scale) \
    } \
-   part { name: "_sh2"; mouse_events: 0; \
-      SHAD(_to, "_shcl2", _img, _l, _r, _t, _b, _scale) \
+   part { name: "_shcl1"; \
+      description { state: "default" 0.0; visible: 0; } \
    } \
-   part { name: "_sh3"; mouse_events: 0; \
-      SHAD(_to, "_shcl3", _img, _l, _r, _t, _b, _scale) \
+   part { name: "_sh2"; \
+      description { state: "default" 0.0; visible: 0; } \
    } \
-   part { name: "_sh4"; mouse_events: 0; \
-      SHAD(_to, "_shcl4", _img, _l, _r, _t, _b, _scale) \
+   part { name: "_sh3"; \
+      description { state: "default" 0.0; visible: 0; } \
+   } \
+   part { name: "_sh4"; \
+      description { state: "default" 0.0; visible: 0; } \
    }
 
 #define WIN_SHADOW \

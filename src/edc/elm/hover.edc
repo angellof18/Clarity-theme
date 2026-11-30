@@ -585,6 +585,7 @@ group { name: "elm/hover/base/hoversel_vertical/default";
             image.normal: "win_shadow_popup.png"; image.border: 32 32 32 32; image.border_scale: 1; image.border_scale_by: 1.0; image.middle: 0;
             rel1.offset: -21 -14; rel2.offset: 20 27;
             fill.smooth: 0;
+            color_class: "/shadow/normal/hoversel";
             offscale;
          }
          description { state: "bottom" 0.0;

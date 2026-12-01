@@ -643,7 +643,7 @@ color_classes {
 // sharing that specific cc.
 ///////////////////////////////////////////////////////////////////////////////
    color_class { name: "/bg/normal/border";
-      color:  44  44  44 255; }
+      color:  15  15  15 255; }
    color_class { name: "/bg/normal/button";
       color:  24  24  24 255; }
    color_class { name: "/bg/normal/check/base";
@@ -673,13 +673,13 @@ color_classes {
    color_class { name: "/bg/normal/radio/base";
       color:  60  60  60 255; }
    color_class { name: "/bg/normal/titlebar";
-      color:  44  44  44 255; }
+      color:  15  15  15 255; }
    color_class { name: "/bg/pressed/button";
       color:  68  68  68 255; }
    color_class { name: "/bg/pressed/gadgets/tasks/base";
       color:  58  58  58 0; }
    color_class { name: "/bg/selected/comp/focusglow";
-      color:  255  255  255 25; }
+      color:  255  255  255 0; }
    color_class { name: "/bg/selected/everything/list/item";
       color:  84  84  84 255; }
    color_class { name: "/bg/selected/everything/selector/item";
@@ -707,7 +707,9 @@ color_classes {
    color_class { name: "/fg/normal/grid/item/fileman/desktop";
       color:  249  249  249 255; }
    color_class { name: "/bg/normal/border/resize";
-      color:  43  43  43 0; }
+      color:  44  44  44 255; }
+   color_class { name: "/bg/normal/border/move";
+      color:  44  44  44 255; }
    color_class { name: "/bg/normal/notification";
       color:  50  50  50 255; }
    color_class { name: "/fg/normal/gadgets/forecasts/temperature";
@@ -740,12 +742,16 @@ color_classes {
       color:  255  255  255 0; }
   color_class { name: "/bg/normal/gadgets/pager/desk";
       color:  82  82  82 125; }
+  color_class { name: "/bg/normal/hoversel";
+      color:  10  10  10 255; }
+  color_class { name: "/dim/normal/ctxpopup";
+      color:  15  15  15 255; }
 
 
    color_class { name: ":bg";
       color:  15  15  15 255; }
    color_class { name: ":bg-semi";
-      color:  15  15  15 191; }
+      color:  15  15  15 230; }
    color_class { name: ":bg-trans";
       color:  64  64  64 192; }
    color_class { name: ":bg-dimmest";

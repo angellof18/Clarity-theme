@@ -28,7 +28,7 @@ Variante de color (por defecto: -d):
   -b, -black         Clarity-Black
 
 Opciones:
-  -r, -rounded       Usa el shelf redondeado (agrega "-Rounded" al nombre)
+  -f, -floating       Usa el shelf redondeado (agrega "-Rounded" al nombre)
   -logo NOMBRE       Logo del boton de inicio: $LOGOS_VALIDOS
                      (copia $LOGOS_DIR/NOMBRE.png a src/m_logo.png)
   -w, -wallpapers    Copia backgrounds/wallpaper-*.jpg a ~/.e/e/backgrounds
@@ -58,7 +58,7 @@ while [ $# -gt 0 ]; do
         -l|-light)      BASE_NAME="Clarity-Light"; VARIANT="light" ;;
         -d|-dark)       BASE_NAME="Clarity-Dark";  VARIANT="dark"  ;;
         -b|-black)      BASE_NAME="Clarity-Black"; VARIANT="black" ;;
-        -r|-rounded)
+        -f|-floating)
             SHELF_SOURCE="src/variants/shelf/rounded_shelf.edc"
             ROUNDED_SUFFIX="-Rounded"
             ;;

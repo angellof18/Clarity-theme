@@ -33,31 +33,31 @@ A clean, modern and consistent theme for the **Enlightenment** desktop. It comes
 
 **Black**
 
-![Black panel](assets/screenshots/shelf-black.png)
+![Black panel](assets/shelf-black.png)
 
 **Dark**
 
-![Dark panel](assets/screenshots/shelf-dark.png)
+![Dark panel](assets/shelf-dark.png)
 
 **Light**
 
-![Light panel](assets/screenshots/shelf-light.png)
+![Light panel](assets/shelf-light.png)
 
 ### Modules
 
 | Module | Black | Dark | Light |
 | :--- | :---: | :---: | :---: |
-| **Battery** | <img src="assets/screenshots/battery-black.png" width="220" alt="battery black"> | <img src="assets/screenshots/battery-dark.png" width="220" alt="battery dark"> | <img src="assets/screenshots/battery-light.png" width="220" alt="battery light"> |
-| **Bluetooth** | <img src="assets/screenshots/bluetooth-black.png" width="220" alt="bluetooth black"> | <img src="assets/screenshots/bluetooth-dark.png" width="220" alt="bluetooth dark"> | <img src="assets/screenshots/bluetooth-light.png" width="220" alt="bluetooth light"> |
-| **Brightness** | <img src="assets/screenshots/brightness-black.png" width="48" alt="brightness black"> | <img src="assets/screenshots/brightness-dark.png" width="48" alt="brightness dark"> | <img src="assets/screenshots/brightness-light.png" width="48" alt="brightness light"> |
-| **Calendar and clock** | <img src="assets/screenshots/calendar-black.png" width="220" alt="calendar black"> | <img src="assets/screenshots/calendar-dark.png" width="220" alt="calendar dark"> | <img src="assets/screenshots/calendar-light.png" width="220" alt="calendar light"> |
-| **Audio mixer** | <img src="assets/screenshots/mixer-black.png" width="220" alt="mixer black"> | <img src="assets/screenshots/mixer-dark.png" width="220" alt="mixer dark"> | <img src="assets/screenshots/mixer-light.png" width="220" alt="mixer light"> |
-| **Music control** | <img src="assets/screenshots/musiccontrol-black.png" width="202" alt="musiccontrol black"> | <img src="assets/screenshots/musiccontrol-dark.png" width="202" alt="musiccontrol dark"> | <img src="assets/screenshots/musiccontrol-light.png" width="202" alt="musiccontrol light"> |
-| **Network** | <img src="assets/screenshots/network-black.png" width="220" alt="network black"> | <img src="assets/screenshots/network-dark.png" width="220" alt="network dark"> | <img src="assets/screenshots/network-light.png" width="220" alt="network light"> |
-| **Clipboard** | <img src="assets/screenshots/clipboard-black.png" width="220" alt="clipboard black"> | <img src="assets/screenshots/clipboard-dark.png" width="220" alt="clipboard dark"> | <img src="assets/screenshots/clipboard-light.png" width="220" alt="clipboard light"> |
-| **System controls** | <img src="assets/screenshots/syscon-black.png" width="220" alt="syscon black"> | <img src="assets/screenshots/syscon-dark.png" width="220" alt="syscon dark"> | <img src="assets/screenshots/syscon-light.png" width="220" alt="syscon light"> |
-| **Updates** | <img src="assets/screenshots/updates-black.png" width="220" alt="updates black"> | <img src="assets/screenshots/updates-dark.png" width="220" alt="updates dark"> | <img src="assets/screenshots/updates-light.png" width="220" alt="updates light"> |
-| **Everything launcher** | <img src="assets/screenshots/everything-black.png" width="220" alt="everything black"> | <img src="assets/screenshots/everything-dark.png" width="220" alt="everything dark"> | <img src="assets/screenshots/everything-light.png" width="220" alt="everything light"> |
+| **Battery** | <img src="assets/battery-black.png" width="220" alt="battery black"> | <img src="assets/battery-dark.png" width="220" alt="battery dark"> | <img src="assets/battery-light.png" width="220" alt="battery light"> |
+| **Bluetooth** | <img src="assets/bluetooth-black.png" width="220" alt="bluetooth black"> | <img src="assets/bluetooth-dark.png" width="220" alt="bluetooth dark"> | <img src="assets/bluetooth-light.png" width="220" alt="bluetooth light"> |
+| **Brightness** | <img src="assets/brightness-black.png" width="48" alt="brightness black"> | <img src="assets/brightness-dark.png" width="48" alt="brightness dark"> | <img src="assets/brightness-light.png" width="48" alt="brightness light"> |
+| **Calendar and clock** | <img src="assets/calendar-black.png" width="220" alt="calendar black"> | <img src="assets/calendar-dark.png" width="220" alt="calendar dark"> | <img src="assets/calendar-light.png" width="220" alt="calendar light"> |
+| **Audio mixer** | <img src="assets/mixer-black.png" width="220" alt="mixer black"> | <img src="assets/mixer-dark.png" width="220" alt="mixer dark"> | <img src="assets/mixer-light.png" width="220" alt="mixer light"> |
+| **Music control** | <img src="assets/musiccontrol-black.png" width="202" alt="musiccontrol black"> | <img src="assets/musiccontrol-dark.png" width="202" alt="musiccontrol dark"> | <img src="assets/musiccontrol-light.png" width="202" alt="musiccontrol light"> |
+| **Network** | <img src="assets/network-black.png" width="220" alt="network black"> | <img src="assets/network-dark.png" width="220" alt="network dark"> | <img src="assets/network-light.png" width="220" alt="network light"> |
+| **Clipboard** | <img src="assets/clipboard-black.png" width="220" alt="clipboard black"> | <img src="assets/clipboard-dark.png" width="220" alt="clipboard dark"> | <img src="assets/clipboard-light.png" width="220" alt="clipboard light"> |
+| **System controls** | <img src="assets/syscon-black.png" width="220" alt="syscon black"> | <img src="assets/syscon-dark.png" width="220" alt="syscon dark"> | <img src="assets/syscon-light.png" width="220" alt="syscon light"> |
+| **Updates** | <img src="assets/updates-black.png" width="220" alt="updates black"> | <img src="assets/updates-dark.png" width="220" alt="updates dark"> | <img src="assets/updates-light.png" width="220" alt="updates light"> |
+| **Everything launcher** | <img src="assets/everything-black.png" width="220" alt="everything black"> | <img src="assets/everything-dark.png" width="220" alt="everything dark"> | <img src="assets/everything-light.png" width="220" alt="everything light"> |
 
 ## Requirements
 

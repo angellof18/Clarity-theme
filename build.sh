@@ -9,11 +9,11 @@ BASE_NAME="Clarity-Dark"
 VARIANT="dark"
 SHELF_SOURCE="src/variants/shelf/default_shelf.edc"
 ROUNDED_SUFFIX=""
-LOGO=""
+LOGO="default"
 COPY_WALLPAPERS=0
 
 LOGOS_DIR="src/variants/logos"
-LOGOS_VALIDOS="debian fedora arch mageia ubuntu"
+LOGOS_VALIDOS="default debian fedora arch mageia freebsd ubuntu mint nixos opensuse"
 
 # ---------------------------------------------------------------------------
 # Funciones

@@ -1,100 +1,131 @@
-# Clarity Theme for Enlightenment
+# Clarity
 
-**Clarity** es un tema personalizado para el entorno de escritorio **Enlightenment (E)**, diseñado con un enfoque limpio, moderno y funcional. Cuenta con soporte nativo para dos variantes visuales: **Dark** y **Light**.
-
----
-
-## 🎨 Vista Previa (Preview)
+A clean, modern and consistent theme for the **Enlightenment** desktop. It comes in three color variants (**Black**, **Dark** and **Light**) and includes its own style for the panel, menus and desktop modules, with an optional **floating panel**.
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=jmeLyTkE1G0">
-    <img src="https://img.youtube.com/vi/jmeLyTkE1G0/maxresdefault.jpg" alt="Clarity Theme Preview" width="100%" style="border-radius: 6px;">
+    <img src="https://img.youtube.com/vi/jmeLyTkE1G0/maxresdefault.jpg" alt="Clarity video preview" width="100%">
   </a>
 </p>
 
-A continuación se muestran los módulos y gadgets diseñados para ambas variantes visuales:
+## Contents
 
-| Gadget | Dark | Light |
-| :--- | :---: | :---: |
-| **Batería** | ![Battery Dark](assets/Battery_Dark.png) | ![Battery Light](assets/Battery_Light.png) |
-| **Bluetooth** | ![Bluetooth Dark](assets/Bluetooth_Dark.png) | ![Bluetooth Light](assets/Bluetooth_Light.png) |
-| **Brillo** | ![Brightness Dark](assets/Brightness_Dark.png) | ![Brightness Light](assets/Brightness_Light.png) |
-| **Calendario** | ![Calendar Dark](assets/Calendar_Dark.png) | ![Calendar Light](assets/Calendar_Light.png) |
-| **Mezclador de Audio** | ![Mixer Dark](assets/Mixer_Dark.png) | ![Mixer Light](assets/Mixer_Light.png) |
-| **Control de Música** | ![Music Control Dark](assets/MusicControl_Dark.png) | ![Music Control Light](assets/MusicControl_Light.png) |
-| **Red (Network)** | ![Network Dark](assets/Network_Dark.png) | ![Network Light](assets/Network_Light.png) |
-| **Filemanager** | ![Filemanager Dark](assets/E_filemanager_Dark.png) | ![Filemanager Light](assets/E_filemanager_Light.png) |
-| **Everything Launcher** | ![Everything Launcher Dark](assets/EverythingLauncher_Dark.png) | ![Everything Launcher Light](assets/EverythingLauncher_Light.png) |
+- [Variants](#variants)
+- [Preview](#preview)
+- [Requirements](#requirements)
+- [Building](#building)
+- [Installation](#installation)
+- [Color palette](#color-palette)
+- [Credits](#credits)
+- [Contributing](#contributing)
 
----
+## Variants
 
-## 🛠️ Compilación e Instalación
+| Variant | `build.sh` option | Description |
+| :--- | :---: | :--- |
+| **Dark** | `-d` | Dark gray tone. The main variant. |
+| **Black** | `-b` | Darker backgrounds, close to black. |
+| **Light** | `-l` | Light tone, with translucent panels. |
 
-### Requisitos previos
+## Preview
 
-Asegúrate de contar con las bibliotecas básicas de desarrollo de Enlightenment (**EFL** y herramientas como `edje_cc`) instaladas en tu sistema.
+### Panel
 
-### Pasos para compilar
+**Black**
 
-1. Clona este repositorio en tu máquina local:
+![Black panel](assets/screenshots/shelf-black.png)
+
+**Dark**
+
+![Dark panel](assets/screenshots/shelf-dark.png)
+
+**Light**
+
+![Light panel](assets/screenshots/shelf-light.png)
+
+### Modules
+
+| Module | Black | Dark | Light |
+| :--- | :---: | :---: | :---: |
+| **Battery** | <img src="assets/screenshots/battery-black.png" width="220" alt="battery black"> | <img src="assets/screenshots/battery-dark.png" width="220" alt="battery dark"> | <img src="assets/screenshots/battery-light.png" width="220" alt="battery light"> |
+| **Bluetooth** | <img src="assets/screenshots/bluetooth-black.png" width="220" alt="bluetooth black"> | <img src="assets/screenshots/bluetooth-dark.png" width="220" alt="bluetooth dark"> | <img src="assets/screenshots/bluetooth-light.png" width="220" alt="bluetooth light"> |
+| **Brightness** | <img src="assets/screenshots/brightness-black.png" width="48" alt="brightness black"> | <img src="assets/screenshots/brightness-dark.png" width="48" alt="brightness dark"> | <img src="assets/screenshots/brightness-light.png" width="48" alt="brightness light"> |
+| **Calendar and clock** | <img src="assets/screenshots/calendar-black.png" width="220" alt="calendar black"> | <img src="assets/screenshots/calendar-dark.png" width="220" alt="calendar dark"> | <img src="assets/screenshots/calendar-light.png" width="220" alt="calendar light"> |
+| **Audio mixer** | <img src="assets/screenshots/mixer-black.png" width="220" alt="mixer black"> | <img src="assets/screenshots/mixer-dark.png" width="220" alt="mixer dark"> | <img src="assets/screenshots/mixer-light.png" width="220" alt="mixer light"> |
+| **Music control** | <img src="assets/screenshots/musiccontrol-black.png" width="202" alt="musiccontrol black"> | <img src="assets/screenshots/musiccontrol-dark.png" width="202" alt="musiccontrol dark"> | <img src="assets/screenshots/musiccontrol-light.png" width="202" alt="musiccontrol light"> |
+| **Network** | <img src="assets/screenshots/network-black.png" width="220" alt="network black"> | <img src="assets/screenshots/network-dark.png" width="220" alt="network dark"> | <img src="assets/screenshots/network-light.png" width="220" alt="network light"> |
+| **Clipboard** | <img src="assets/screenshots/clipboard-black.png" width="220" alt="clipboard black"> | <img src="assets/screenshots/clipboard-dark.png" width="220" alt="clipboard dark"> | <img src="assets/screenshots/clipboard-light.png" width="220" alt="clipboard light"> |
+| **System controls** | <img src="assets/screenshots/syscon-black.png" width="220" alt="syscon black"> | <img src="assets/screenshots/syscon-dark.png" width="220" alt="syscon dark"> | <img src="assets/screenshots/syscon-light.png" width="220" alt="syscon light"> |
+| **Updates** | <img src="assets/screenshots/updates-black.png" width="220" alt="updates black"> | <img src="assets/screenshots/updates-dark.png" width="220" alt="updates dark"> | <img src="assets/screenshots/updates-light.png" width="220" alt="updates light"> |
+| **Everything launcher** | <img src="assets/screenshots/everything-black.png" width="220" alt="everything black"> | <img src="assets/screenshots/everything-dark.png" width="220" alt="everything dark"> | <img src="assets/screenshots/everything-light.png" width="220" alt="everything light"> |
+
+## Requirements
+
+- Enlightenment **0.28** (the theme is based on the *Flat* theme from 0.27).
+- The **EFL** libraries, which include the `edje_cc` tool used to build the theme.
+- The **Roboto** font, which the theme uses as its typeface. On Debian: `sudo apt install fonts-roboto`.
+
+## Building
+
+1. Clone the repository:
    ```bash
    git clone https://github.com/angellof18/Clarity-theme.git
    cd Clarity-theme
    ```
 
-2. Otorga permisos de ejecución al script de compilación (si aún no los tiene):
+2. Make the build script executable (if needed):
    ```bash
    chmod +x build.sh
    ```
 
-3. Ejecuta el script de compilación `.build`:
+3. Build the variant you want:
    ```bash
-   ./build.sh
+   ./build.sh -d      # Dark
+   ./build.sh -b      # Black
+   ./build.sh -l      # Light
    ```
 
-## Variantes del Tema
+### Options
 
-El tema está disponible en dos variantes: **Dark** (predeterminada en la rama `master`) y **Light**.
+| Option | Description |
+| :---: | :--- |
+| `-d` | Build the Dark variant. |
+| `-b` | Build the Black variant. |
+| `-l` | Build the Light variant. |
+| `-f` | Build with the floating panel style. |
+| `-logo NAME` | Choose the logo used on the menu button (for example, `debian`). |
 
-> **Nota para la variante Light:**
-> Para cambiar a la versión clara después de clonar el repositorio:
-> ```bash
-> git checkout light
-> ```
-> O para clonar directamente solo la variante Light:
-> ```bash
-> git clone -b light --single-branch https://github.com/angellof18/Clarity-theme.git
-> ```
+Options can be combined. For example, the Black variant with the floating panel and the Debian logo:
 
+```bash
+./build.sh -b -f -logo debian
+```
 
----
+The result is a `Clarity-*.edj` file.
 
-## 🚀 Aplicar el Tema
+## Installation
 
-Una vez compilado el archivo `.edj` resultante:
-
-1. Copia el archivo `.edj` generado a tu directorio de temas de Enlightenment:
+1. Copy the generated `.edj` file to your themes folder:
    ```bash
+   mkdir -p ~/.elementary/themes
    cp Clarity-*.edj ~/.elementary/themes/
    ```
-2. Ve al menú principal de **Enlightenment** > **Configuración** > **Tema**.
-3. Selecciona **Clarity** en la lista y presiona **Aplicar**.
+2. In Enlightenment, open **Settings → Theme**.
+3. Select **Clarity** and click **Apply**.
 
-### Seleccionar una paleta vacía
+## Color palette
 
-Clarity ya incluye los colores correspondientes a sus variantes **Dark** y **Light**, por lo que **no es necesario instalar ni aplicar las paletas `Clarity-dark.pal` o `Clarity-light.pal`**. Para evitar conflictos con los colores definidos por el tema, selecciona una paleta vacía:
+Clarity already defines the colors for each variant, so **you do not need to install the `Clarity-dark.pal` or `Clarity-light.pal` palettes**. To keep any other palette from interfering with the theme, select the empty palette:
 
-1. Después de aplicar **Clarity** en **Enlightenment > Configuración > Tema**, abre **Palette Editor**.
-2. Pulsa **Select palette**, selecciona **`Empty`** en la lista y pulsa **Select**, como se muestra en la imagen.
+1. After applying Clarity, open **Palette Editor**.
+2. Click **Select palette**, choose **`Empty`** and click **Select**.
 
-![Palette Editor con la paleta Empty seleccionada](assets/Palette.png)
+![Palette Editor with the Empty palette selected](assets/Palette.png)
 
-Usar `Empty` evita que otra paleta de colores interfiera con los colores que Clarity ya define. No necesitas cargar ni configurar ninguna otra paleta.
+## Credits
 
----
+Clarity is based on Enlightenment's **Flat** theme, adapted to version 0.28 with its own design.
 
-## 🤝 Contribuciones
+## Contributing
 
-¡Las sugerencias, correcciones de errores e *issues* son más que bienvenidos! Si encuentras algún detalle visual o quieres colaborar, siéntete libre de abrir un *pull request*.
-
----
+If you find a visual bug or have a suggestion, please open an issue. Pull requests are welcome too.

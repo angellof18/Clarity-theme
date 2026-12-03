@@ -848,7 +848,7 @@ color_classes {
    color_class { name: ":selected6-dim";
       color:  104 202  142 255; }
    color_class { name: ":win-normal";
-      color: 255 255 255 255; }
+      color: 255 255 255 250; }
    color_class { name: ":win-selected";
       color: 255 255 255 255; }
    color_class { name: ":light-off";

@@ -653,13 +653,13 @@ color_classes {
    color_class { name: "/bg/normal/entry/selection";
       color:  78  141  216 255; }
    color_class { name: "/bg/normal/everything/entry";
-      color:  50  50  50 255; }
+      color:  53  53  53 242; }
    color_class { name: "/bg/normal/everything/list/base";
-      color:  32  32  32 242; }
+      color:  53  53  53 242; }
    color_class { name: "/bg/normal/everything/selector";
-      color:  32  32  32 242; }
+      color:  53  53  53 242; }
    color_class { name: "/bg/normal/everything/tabs";
-      color:  32  32  32 242; }
+      color:  53  53  53 242; }
    color_class { name: "/bg/normal/fileman/desk/base";
       color:  43  43  43 0; }
    color_class { name: "/bg/normal/frame";
@@ -832,7 +832,7 @@ color_classes {
    color_class { name: ":selected6-dim";
       color:  56 160  96 255; }
    color_class { name: ":win-normal";
-      color: 255 255 255 255; }
+      color: 255 255 255 250; }
    color_class { name: ":win-selected";
       color: 255 255 255 255; }
    color_class { name: ":light-off";

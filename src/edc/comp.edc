@@ -515,7 +515,18 @@ group { name: "e/comp/frame/flip";
 group { name: "e/comp/frame/popup";
    alias: "e/comp/frame/popup/fast"; // legacy
    inherit: "e/comp/frame/default";
+   images.image: "win_shad_rounded.png" COMP;
    parts {
+      /* Sombra redondeada (la misma que usan los menus) en vez de la
+         sombra cuadrada de e/comp/frame/default. */
+      WIN_SHAD_RI("e.swallow.content", "focus-shadow", "win_shad_rounded.png", 21, 21, 14, 28, 0.5, 8, "e.swallow.content")
+      /* Sombra mas sutil: se multiplica la opacidad de la clase de color
+         (90/255 = ~35%). Sube o baja el ultimo numero para ajustarla. */
+      part { name: "focus-shadow"; type: RECT;
+         description { state: "default" 0.0;
+            color: 255 255 255 90; // no cc
+         }
+      }
       part { name: "focusglow"; type: RECT;
          description { state: "default" 0.0;
             visible: 0;
@@ -595,6 +606,7 @@ group { name: "e/comp/frame/menu";
    parts {
       part { name: "focus-shadow"; type: RECT;
          description { state: "default" 0.0;
+            color: 255 255 255 255; // no cc
             color_class: "/shadow/selected/comp/win";
          }
       }
@@ -683,6 +695,11 @@ group { name: "e/comp/frame/everything";
    images.image: "win_shad_rounded.png" COMP;
    parts {
       WIN_SHAD_RI("e.swallow.content", "focus-shadow", "win_shad_rounded.png", 21, 21, 14, 28, 0.5, 8, "e.swallow.content")
+      part { name: "focus-shadow"; type: RECT;
+         description { state: "default" 0.0;
+            color: 255 255 255 255; // no cc
+         }
+      }
       part { name: "focusglow"; type: RECT;
          description { state: "default" 0.0;
             visible: 0;

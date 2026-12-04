@@ -3,6 +3,8 @@ group { name: "e/theme/about";
    // data.item: "shaped" "1";
    images.image: "about-flat-bg.png" COMP;
    images.image: "win_shadow.png" COMP;
+   images.image: "clarity-logo.png" COMP;
+   images.image: "my_button_normal.png" COMP;
    min: 220 320;
    parts {
       part { name: "sizer"; type: SPACER;
@@ -18,6 +20,21 @@ group { name: "e/theme/about";
             aspect: 1.0 1.0; aspect_preference: NONE;
          }
       }
+      part { name: "logo"; mouse_events: 0;
+         scale: 1;
+         description { state: "default" 0.0;
+            fixed: 1 1;
+            rel.to: "name";
+            rel1.relative: 0.5 0.0;
+            rel1.offset: -48 -112;
+            rel2.relative: 0.5 0.0;
+            rel2.offset: 47 -17;
+            image.normal: "clarity-logo.png";
+            aspect: 1.0 1.0; aspect_preference: BOTH;
+            color: 255 255 255 255; // no cc
+            offscale;
+         }
+      }
       part { name: "name"; type: TEXT; mouse_events: 0;
          scale: 1;
          description { state: "default" 0.0;
@@ -26,7 +43,7 @@ group { name: "e/theme/about";
             rel1.relative: 0.5 0.5;
             rel2.relative: 0.5 0.5;
             text { font: FNBD; size: 48;
-               text: "CLARITY / DARK";
+               text: "CLARITY";
                min: 1 1;
                ellipsis: -1;
                align: 0.5 0.5;
@@ -38,7 +55,7 @@ group { name: "e/theme/about";
          scale: 1;
          description { state: "default" 0.0;
             fixed: 1 1;
-            color: 255 255 255 192; // no cc
+            color: 255 255 255 255; // no cc
             rel.to: "name";
             rel1.relative: 0.0 1.0;
             rel1.offset: 0 16;
@@ -71,28 +88,31 @@ group { name: "e/theme/about";
             color_class: "/shadow/pressed";
          }
       }
-      part { name: "base"; type: RECT;
+      part { name: "base";
          scale: 1;
          description { state: "default" 0.0;
             rel.to: "e.text.label";
-            rel1.offset: -6 -6;
-            rel2.offset: 5 5;
-            color_class: "/bg/normal/button";
+            rel1.offset: -10 -6;
+            rel2.offset: 9 5;
+            image.normal: "my_button_normal.png";
+            image.border: 12 12 12 12;
+            image.middle: SOLID;
+            color_class: ":bg";
             offscale;
          }
          description { state: "clicked" 0.0;
             inherit: "default" 0.0;
-            rel1.offset: -5 -5;
-            rel2.offset: 4 4;
+            rel1.offset: -9 -5;
+            rel2.offset: 8 4;
             color_class: "/bg/pressed/button";
          }
       }
       part { name: "e.text.label"; type: TEXT; mouse_events: 0;
          scale: 1;
          description { state: "default" 0.0;
-            rel1.offset: -14 -14;
+            rel1.offset: -18 -14;
             rel1.relative: 1.0 1.0;
-            rel2.offset: -14 -14;
+            rel2.offset: -18 -14;
             rel2.relative: 1.0 1.0;
             color_class: "/fg/normal/button";
             align: 1.0 1.0;
@@ -143,26 +163,31 @@ group { name: "e/theme/about";
             color_class: "/shadow/pressed";
          }
       }
-      part { name: "base2"; type: RECT;
+      part { name: "base2";
+         scale: 1;
          description { state: "default" 0.0;
             rel.to: "e.text.theme";
-            rel1.offset: -6 -6;
-            rel2.offset: 5 5;
-            color_class: "/bg/normal/button";
+            rel1.offset: -10 -6;
+            rel2.offset: 9 5;
+            image.normal: "my_button_normal.png";
+            image.border: 12 12 12 12;
+            image.middle: SOLID;
+            color_class: ":bg";
+            offscale;
          }
          description { state: "clicked" 0.0;
             inherit: "default" 0.0;
-            rel1.offset: -5 -5;
-            rel2.offset: 4 4;
+            rel1.offset: -9 -5;
+            rel2.offset: 8 4;
             color_class: "/bg/pressed/button";
          }
       }
       part { name: "e.text.theme"; type: TEXT; mouse_events: 0;
          scale: 1;
          description { state: "default" 0.0;
-            rel1.offset: 13 -14;
+            rel1.offset: 17 -14;
             rel1.relative: 0.0 1.0;
-            rel2.offset: 13 -14;
+            rel2.offset: 17 -14;
             rel2.relative: 0.0 1.0;
             color_class: "/fg/normal/button";
             align: 0.0 1.0;

@@ -13,7 +13,7 @@ group { name: "e/modules/pager16/popup";
       part { name: "e.swallow.content"; type: SWALLOW;
          scale: 1;
          description { state: "default" 0.0;
-            rel1.to_y: "e.text.label";
+            rel1.to_y: "title";
             rel1.relative: 0.0 1.0;
             rel1.offset: 0 8;
             rel2.relative: 1.0 1.0;
@@ -21,7 +21,7 @@ group { name: "e/modules/pager16/popup";
             offscale;
          }
       }
-      part { name: "e.text.label"; type: TEXT; mouse_events: 0;
+      part { name: "title"; type: TEXT; mouse_events: 0;
          scale: 1;
          description { state: "default" 0.0;
             rel.to: "base";
@@ -31,6 +31,7 @@ group { name: "e/modules/pager16/popup";
             align: 0.5 0.0;
             color_class: "/fg/normal/popup/pager/text/title";
             text { font: FNBD; size: 10;
+               text: "Workspaces";
                text_class: "title_bar";
                align: 0.5 0.0;
                min: 0 1;
@@ -152,12 +153,20 @@ group { name: "e/modules/pager16/desk";
             rel.to: "base";
          }
       }
-      /* Clip aparte para la vista previa del escritorio: invisible,
-         así queda un botón liso. Pon visible: 1 para volver a verla. */
-      part { name: "clip_content"; type: RECT; mouse_events: 0;
-         desc { "default";
+      /* Máscara redondeada para la vista previa del escritorio.
+         Se deja un margen de 3 px respecto a "base" para que se vea
+         el marco (azul cuando el escritorio está activo). */
+      part { name: "clip_content"; type: IMAGE; mouse_events: 0;
+         scale: 1;
+         description { state: "default" 0.0;
             rel.to: "base";
-            visible: 0;
+            rel1.offset: 3 3;
+            rel2.offset: -3 -3;
+            image.normal: "win_rounded_small.png";
+            image.border: 5 5 5 5;
+            image.middle: SOLID;
+            fill.smooth: 0;
+            offscale;
          }
       }
       part { name: "e.swallow.drop"; type: SWALLOW;
@@ -172,8 +181,12 @@ group { name: "e/modules/pager16/desk";
       }
       part { name: "e.swallow.content"; type: SWALLOW;
          clip_to: "clip_content";
+         scale: 1;
          desc { "default";
             rel.to: "base";
+            rel1.offset: 3 3;
+            rel2.offset: -3 -3;
+            offscale;
             link.base: "e,state,visible" "e";
          }
          desc { "hid"; inherit; hid;

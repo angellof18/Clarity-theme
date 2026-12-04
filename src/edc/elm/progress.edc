@@ -360,6 +360,7 @@ part { name: "pulse";
 }
 
 group { name: "elm/progressbar/vertical/default";
+   images.image: "win_rounded_small.png" COMP;
 #define ICON    1
 #define LABEL   2
 #define DISABLE 4
@@ -483,9 +484,13 @@ group { name: "elm/progressbar/vertical/default";
             color_class: "/fg/disabled/progress/text";
          }
       }
-      part { name: "bg"; type: RECT;
+      part { name: "bg";
          scale: 1;
          description { state: "default" 0.0;
+            image.normal: "win_rounded_small.png";
+            image.border: 5 5 5 5;
+            image.middle: SOLID;
+            fill.smooth: 0;
             min: 16 16;
             max: 16 -1;
             rel1.offset: 4 4;
@@ -528,10 +533,14 @@ group { name: "elm/progressbar/vertical/default";
             align: 0.5 0.0;
          }
       }
-      part { name: "bar"; type: RECT;
+      part { name: "bar";
          scale: 1;
          clip_to: "fract_clip";
          description { state: "default" 0.0;
+            image.normal: "win_rounded_small.png";
+            image.border: 5 5 5 5;
+            image.middle: SOLID;
+            fill.smooth: 0;
             rel1.to: "bg";
             rel2.to_y: "barend";
             rel2.to_x: "bg";
@@ -544,10 +553,14 @@ group { name: "elm/progressbar/vertical/default";
             rel2.to_y: "bg";
          }
       }
-      part { name: "pulse"; type: RECT;
+      part { name: "pulse";
          clip_to: "pulse_clip";
          scale: 1;
          description { state: "default" 0.0;
+            image.normal: "win_rounded_small.png";
+            image.border: 5 5 5 5;
+            image.middle: SOLID;
+            fill.smooth: 0;
             fixed: 1 1;
             min: 8 16;
             max: 9999 16;

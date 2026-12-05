@@ -8,16 +8,7 @@ IC("ic-arrow-u", "arrow-u")
 IC("ic-arrow-d", "arrow-d")
 
 group { name: "elm/clock/flipdigit/default";
-   images.image: "digit_0.png" COMP;
-   images.image: "digit_1.png" COMP;
-   images.image: "digit_2.png" COMP;
-   images.image: "digit_3.png" COMP;
-   images.image: "digit_4.png" COMP;
-   images.image: "digit_5.png" COMP;
-   images.image: "digit_6.png" COMP;
-   images.image: "digit_7.png" COMP;
-   images.image: "digit_8.png" COMP;
-   images.image: "digit_9.png" COMP;
+   /* Los digitos son sets multi-resolucion declarados en ic.edc */
    script {
       public v0_cur, v0_lock, v0_next;
 
@@ -82,13 +73,13 @@ group { name: "elm/clock/flipdigit/default";
             rel2.to_y: "abot";
             rel2.relative: 1.0 0.0;
             aspect: (52/72) (52/72); aspect_preference: BOTH;
-            image.normal: "digit_0.png";
+            image.normal: "digit_0";
             color_class: "/fg/normal/clock";
          }
 #define DIGIT_DESC(_DIGIT) \
    description { state: _DIGIT 0.0; \
       inherit: "default" 0.0; \
-      image.normal: "digit_"_DIGIT".png"; \
+      image.normal: "digit_"_DIGIT; \
    }
          DIGIT_DESC("0")
          DIGIT_DESC("1")
@@ -220,19 +211,17 @@ group { name: "elm/clock/flipdigit/default";
 
 group { name: "elm/clock/flipampm/default";
    inherit: "elm/clock/flipdigit/default";
-   images.image: "digit_am.png" COMP;
-   images.image: "digit_pm.png" COMP;
    parts {
       part { name: "digit"; mouse_events: 0;
          scale: 1;
          description { state: "default" 0.0;
             aspect: (48/31) (48/31); aspect_preference: BOTH;
-            image.normal: "digit_am.png";
+            image.normal: "digit_am";
          }
 #define DIGIT_DESC(_DIGIT, _AMPM) \
    description { state: _DIGIT 0.0; \
       inherit: "default" 0.0; \
-      image.normal: "digit_"_AMPM".png"; \
+      image.normal: "digit_"_AMPM; \
    }
          DIGIT_DESC("0", "am")
          DIGIT_DESC("1", "pm")
@@ -262,13 +251,12 @@ group { name: "elm/clock/flipampm/default";
             min: _W _H; \
             max: _W _H; \
             fixed: 1 1; \
-            image.normal: "digit_sep.png"; \
+            image.normal: "digit_sep"; \
             color_class: "/fg/normal/clock/separator"; \
          } \
       }
 
 group { name: "elm/clock/base-all/default";
-   images.image: "digit_sep.png" COMP;
    parts {
       SWALLOW_PART("d0", 0.0, 0.0, 0.125, 1.0)
       SWALLOW_PART("d1", 0.125, 0.0, 0.25, 1.0)

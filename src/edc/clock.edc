@@ -1,19 +1,7 @@
 group { name: "e/modules/clock/digital";
    min: 64 16;
    max: 512 128;
-   images.image: "digit_0.png" COMP;
-   images.image: "digit_1.png" COMP;
-   images.image: "digit_2.png" COMP;
-   images.image: "digit_3.png" COMP;
-   images.image: "digit_4.png" COMP;
-   images.image: "digit_5.png" COMP;
-   images.image: "digit_6.png" COMP;
-   images.image: "digit_7.png" COMP;
-   images.image: "digit_8.png" COMP;
-   images.image: "digit_9.png" COMP;
-   images.image: "digit_am.png" COMP;
-   images.image: "digit_pm.png" COMP;
-   images.image: "digit_sep.png" COMP;
+   /* Digitos, AM/PM y separador: sets multi-resolucion declarados en ic.edc */
    script {
       public do_seconds, do_24h, do_date, tick_timer;
 
@@ -251,7 +239,7 @@ group { name: "e/modules/clock/digital";
             rel1.relative: 1.0 0.39;
             rel2.to: "mins1";
             rel2.relative: 0.0 0.45;
-            image.normal: "digit_sep.png";
+            image.normal: "digit_sep";
             color_class: "/fg/normal/gadgets/clock/digital/separator";
             aspect: 1.0 1.0; aspect_preference: BOTH;
          }
@@ -262,7 +250,7 @@ group { name: "e/modules/clock/digital";
             rel1.relative: 1.0 0.55;
             rel2.to: "mins1";
             rel2.relative: 0.0 0.61;
-            image.normal: "digit_sep.png";
+            image.normal: "digit_sep";
             color_class: "/fg/normal/gadgets/clock/digital/separator";
             aspect: 1.0 1.0; aspect_preference: BOTH;
          }
@@ -274,7 +262,7 @@ group { name: "e/modules/clock/digital";
             rel1.relative: 1.0 0.39;
             rel2.to: "secs1";
             rel2.relative: 0.0 0.45;
-            image.normal: "digit_sep.png";
+            image.normal: "digit_sep";
             color_class: "/fg/normal/gadgets/clock/digital/separator";
             aspect: 1.0 1.0; aspect_preference: BOTH;
          }
@@ -286,7 +274,7 @@ group { name: "e/modules/clock/digital";
             rel1.relative: 1.0 0.55;
             rel2.to: "secs1";
             rel2.relative: 0.0 0.61;
-            image.normal: "digit_sep.png";
+            image.normal: "digit_sep";
             color_class: "/fg/normal/gadgets/clock/digital/separator";
             aspect: 1.0 1.0; aspect_preference: BOTH;
          }
@@ -296,7 +284,7 @@ group { name: "e/modules/clock/digital";
       description { state: "default" 0.0; \
          rel1.to: _TO; rel2.to: _TO; \
          aspect: (52/72) (52/72); aspect_preference: BOTH; \
-         image.normal: "digit_"_DIGIT".png"; \
+         image.normal: "digit_"_DIGIT; \
          visible: 0; \
          color: 255 255 255 0; /* no cc */ \
          color_class: _CC; \
@@ -324,7 +312,7 @@ group { name: "e/modules/clock/digital";
       description { state: "default" 0.0; \
          rel1.to: _TO; rel2.to: _TO; \
          aspect: (52/72) (52/72); aspect_preference: BOTH; \
-         image.normal: "digit_"_DIGIT".png"; \
+         image.normal: "digit_"_DIGIT; \
          visible: 0; \
          color: 255 255 255 0; /* no cc */ \
          color_class: _CC; \
@@ -352,12 +340,12 @@ group { name: "e/modules/clock/digital";
       description { state: "default" 0.0; \
          rel1.to: _TO; rel2.to: _TO; \
          aspect: (48/31) (48/31); aspect_preference: BOTH; \
-         image.normal: "digit_am.png"; \
+         image.normal: "digit_am"; \
          color_class: _CC; \
       } \
       description { state: "active" 0.0; \
          inherit: "default" 0.0; \
-         image.normal: "digit_pm.png"; \
+         image.normal: "digit_pm"; \
       } \
    }
 // color_class: "/fg/normal/gadgets/clock/time/digital/hours";

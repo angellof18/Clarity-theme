@@ -1233,6 +1233,8 @@ group { name: "e/widgets/border/tiling/border";
       part { name: "e.swallow.client"; type: SWALLOW;
          clip_to: "client_clip";
          description { state: "default" 0.0;
+            rel1.offset: 3 3; // espacio para el contorno
+            rel2.offset: -4 -4;
          }
       }
       part { name: "top"; type: RECT;
@@ -1240,9 +1242,7 @@ group { name: "e/widgets/border/tiling/border";
             color_class: "/bg/selected/border/outline";
             color: 0 0 0 0; // no cc
             align: 0.0 0.0;
-            rel1.offset: -1 -1;
-            rel2.offset: 0 0;
-            max: 99999 1;
+            max: 99999 3;
          }
          description { state: "focused" 0.0;
             inherit: "default" 0.0;
@@ -1254,9 +1254,7 @@ group { name: "e/widgets/border/tiling/border";
             color_class: "/bg/selected/border/outline";
             color: 0 0 0 0; // no cc
             align: 0.0 1.0;
-            rel1.offset: -1 -1;
-            rel2.offset: 0 0;
-            max: 99999 1;
+            max: 99999 3;
          }
          description { state: "focused" 0.0;
             inherit: "default" 0.0;
@@ -1268,9 +1266,7 @@ group { name: "e/widgets/border/tiling/border";
             color_class: "/bg/selected/border/outline";
             color: 0 0 0 0; // no cc
             align: 0.0 0.0;
-            rel1.offset: -1 -1;
-            rel2.offset: 0 0;
-            max: 1 99999;
+            max: 3 99999;
          }
          description { state: "focused" 0.0;
             inherit: "default" 0.0;
@@ -1282,9 +1278,7 @@ group { name: "e/widgets/border/tiling/border";
             color_class: "/bg/selected/border/outline";
             color: 0 0 0 0; // no cc
             align: 1.0 0.0;
-            rel1.offset: -1 -1;
-            rel2.offset: 0 0;
-            max: 1 99999;
+            max: 3 99999;
          }
          description { state: "focused" 0.0;
             inherit: "default" 0.0;

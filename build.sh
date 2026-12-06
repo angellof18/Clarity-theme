@@ -59,7 +59,7 @@ while [ $# -gt 0 ]; do
         -d|-dark)       BASE_NAME="Clarity-Dark";  VARIANT="dark"  ;;
         -b|-black)      BASE_NAME="Clarity-Black"; VARIANT="black" ;;
         -f|-floating)
-            SHELF_SOURCE="src/variants/shelf/rounded_shelf.edc"
+            SHELF_SOURCE="src/variants/shelf/float_shelf.edc"
             FLOAT_SUFFIX="-Float"
             ;;
         -w|-wallpapers) COPY_WALLPAPERS=1 ;;

@@ -755,7 +755,7 @@ group { name: "e/modules/clock/calendar/day";
          }
          description { state: "today" 0.0;
             inherit: "default" 0.0;
-            color_class: "/bg/normal/gadgets/clock/cal/day/date/today";
+            color_class: ":selected";
             visible: 1;
          }
          description { state: "weekend" 0.0;

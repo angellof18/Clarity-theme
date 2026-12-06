@@ -761,6 +761,8 @@ color_classes {
       color:  255  255  255 255; }
   color_class { name: "/bg/normal/hoversel";
       color:  230  230  230 255; }
+  color_class { name: "/fg/pressed/gadgets/tasks/text/focused";
+      color:  255  255  255 255; }
 
 
    color_class { name: ":bg";

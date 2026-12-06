@@ -1,5 +1,5 @@
 #define FLOAT_GAP 3
-#define FLOAT_SIDE_GAP 8
+#define FLOAT_SIDE_GAP 3
 
 group { name: "e/shelf/default/base"; nomouse;
    images.image: "win_rounded.png" COMP;

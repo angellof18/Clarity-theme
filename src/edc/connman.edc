@@ -45,7 +45,7 @@ group { name: "e/modules/connman/main";
          description { state: "online" 0.0;
             inherit: "default" 0.0;
             image.normal: "conn_eth_connected";
-            color_class: "/fg/selected/gadgets/connman/eth/cable";
+            color_class: "/fg/normal/gadgets/connman/eth/cable";
          }
       }
       part { name: "eth"; mouse_events: 0;
@@ -72,47 +72,40 @@ group { name: "e/modules/connman/main";
             rel2.relative: 0.875 0.875;
             aspect: 1.0 1.0; aspect_preference: BOTH;
             image.normal: "conn_wifi_4";
-            color_class: "/fg/disabled/gadgets/connman/wifi/connected";
-         }
-         description { state: "connected" 0.0;
-            inherit: "default" 0.0;
-            image.normal: "conn_wifi_4";
             color_class: "/fg/normal/gadgets/connman/wifi/connected";
-         }
-         description { state: "online" 0.0;
-            inherit: "default" 0.0;
-            image.normal: "conn_wifi_4";
-            color_class: "/fg/selected/gadgets/connman/wifi/connected";
+            color: 255 255 255 80; /* barras apagadas: ~30% de opacidad */
          }
       }
+      /* Barras activas: se dibujan encima del fondo atenuado (wifi-base).
+       * "default" = sin barras; l1..l4 = nivel de señal (lo elige el script). */
       part { name: "wifi"; mouse_events: 0;
          scale: 1;
          clip_to: "clip_wifi";
          description { state: "default" 0.0;
             rel.to: "wifi-base";
             image.normal: "conn_wifi_1";
-            color_class: ":fg";
-            color: 255 255 255 255;
+            color_class: "/fg/normal/gadgets/connman/wifi/connected";
+            visible: 0;
          }
-         description { state: "default" 0.25;
+         description { state: "l1" 0.0;
             inherit: "default" 0.0;
             image.normal: "conn_wifi_1";
-            color: 255 255 255 255;
+            visible: 1;
          }
-         description { state: "default" 0.5;
+         description { state: "l2" 0.0;
             inherit: "default" 0.0;
             image.normal: "conn_wifi_2";
-            color: 255 255 255 255;
+            visible: 1;
          }
-         description { state: "default" 0.75;
+         description { state: "l3" 0.0;
             inherit: "default" 0.0;
             image.normal: "conn_wifi_3";
-            color: 255 255 255 255;
+            visible: 1;
          }
-         description { state: "default" 1.0;
+         description { state: "l4" 0.0;
             inherit: "default" 0.0;
             image.normal: "conn_wifi_4";
-            color: 255 255 255 255;
+            visible: 1;
          }
       }
 ///////////////////////
@@ -353,7 +346,11 @@ script { \
 public message(Msg_Type:type, id, ...) { \
 if ((type == MSG_INT_SET) && (id == 1)) { \
 new state = getarg(2), signl = getarg(3); \
-set_state(PART:"wifi", "default", float(signl) / 100.0); \
+if (signl <= 0) { set_state(PART:"wifi", "default", 0.0); } \
+else if (signl <= 25) { set_state(PART:"wifi", "l1", 0.0); } \
+else if (signl <= 50) { set_state(PART:"wifi", "l2", 0.0); } \
+else if (signl <= 75) { set_state(PART:"wifi", "l3", 0.0); } \
+else { set_state(PART:"wifi", "l4", 0.0); } \
 if (signl <= 20) { \
 set_state(PART:"bt_1", "default", 0.0); \
 set_state(PART:"bt_2", "default", 0.0); \
@@ -429,23 +426,19 @@ set_state(PART:"cell_3", "visible", 0.0); \
 set_state(PART:"cell_4", "visible", 0.0); \
 } \
 if ((state == 2)) { \
-   set_state(PART:"wifi-base", "default", 0.0); \
    set_state(PART:"eth-base", "default", 0.0); \
    set_state(PART:"eth", "default", 0.0); \
 return; } \
 else if ((state == 3)) { return; } \
 else if ((state == 4)) { \
-   set_state(PART:"wifi-base", "connected", 0.0); \
    set_state(PART:"eth-base", "connected", 0.0); \
    set_state(PART:"eth", "connected", 0.0); \
 } \
 else if ((state == 5)) { \
-   set_state(PART:"wifi-base", "online", 0.0); \
    set_state(PART:"eth-base", "online", 0.0); \
    set_state(PART:"eth", "online", 0.0); \
 } \
 else { \
-   set_state(PART:"wifi-base", "default", 0.0); \
    set_state(PART:"eth-base", "default", 0.0); \
    set_state(PART:"eth", "default", 0.0); \
 } } } }

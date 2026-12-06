@@ -8,7 +8,7 @@
 BASE_NAME="Clarity-Dark"
 VARIANT="dark"
 SHELF_SOURCE="src/variants/shelf/default_shelf.edc"
-ROUNDED_SUFFIX=""
+FLOAT_SUFFIX=""
 LOGO="default"
 COPY_WALLPAPERS=0
 
@@ -60,7 +60,7 @@ while [ $# -gt 0 ]; do
         -b|-black)      BASE_NAME="Clarity-Black"; VARIANT="black" ;;
         -f|-floating)
             SHELF_SOURCE="src/variants/shelf/rounded_shelf.edc"
-            ROUNDED_SUFFIX="-Rounded"
+            FLOAT_SUFFIX="-Float"
             ;;
         -w|-wallpapers) COPY_WALLPAPERS=1 ;;
         -logo|--logo)
@@ -80,7 +80,7 @@ done
 # ---------------------------------------------------------------------------
 COLOR_SOURCE="src/variants/colorclasses/colorclasses_${VARIANT}.edc"
 WALLPAPER="src/variants/wallpaper/wallpaper_${VARIANT}.png"
-OUTPUT="${BASE_NAME}${ROUNDED_SUFFIX}.edj"
+OUTPUT="${BASE_NAME}${FLOAT_SUFFIX}.edj"
 
 # ---------------------------------------------------------------------------
 # Validaciones

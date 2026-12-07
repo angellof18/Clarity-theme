@@ -99,6 +99,7 @@ I160("i-efm-keepass", "efm-keepass")
 
 I160("i-update", "update")
 I160("i-update-refresh", "update-refresh")
+I160("i-update-done", "update-done")
 
 ///////////////////////////////////////////////////////////////////////////////
 // Digitos del reloj en varias resoluciones (PNG en src/digits/)

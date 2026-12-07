@@ -79,7 +79,7 @@ done
 # Rutas derivadas
 # ---------------------------------------------------------------------------
 COLOR_SOURCE="src/variants/colorclasses/colorclasses_${VARIANT}.edc"
-WALLPAPER="src/variants/wallpaper/wallpaper_${VARIANT}.png"
+WALLPAPER="src/variants/wallpaper/wallpaper_${VARIANT}.jpg"
 OUTPUT="${BASE_NAME}${FLOAT_SUFFIX}.edj"
 
 # ---------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 group { name: "e/theme/about";
    // data.item: "borderless" "1";
    // data.item: "shaped" "1";
-   images.image: "about-flat-bg.png" COMP;
+   images.image: "about-flat-bg.jpg" COMP;
    images.image: "win_shadow.png" COMP;
    images.image: "clarity-logo.png" COMP;
    images.image: "my_button_normal.png" COMP;
@@ -16,7 +16,7 @@ group { name: "e/theme/about";
       part { name: "image";
          description { state: "default" 0.0;
             fixed: 1 1;
-            image.normal: "about-flat-bg.png";
+            image.normal: "about-flat-bg.jpg";
             aspect: 1.0 1.0; aspect_preference: NONE;
          }
       }

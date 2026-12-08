@@ -7,8 +7,23 @@ group { name: "e/graph/default/base";
    }
 }
 
+/* Barras redondeadas con colores Material.
+ *
+ * Enlightenment manda a cada barra el nombre de una clase de color de la paleta (":selected", ":selected-alt",
+ * ":selected2", ":selected4"). Esas clases tambien pintan selecciones y resaltados del tema, asi que NO se cambian
+ * en la paleta: aqui se traducen a un color Material solo para estas graficas. Cualquier otro nombre, o un "#rrggbb",
+ * se comporta como antes.
+ *
+ *   :selected      Nivel           Blue   500  #2196F3
+ *   :selected-alt  Energy          Orange 500  #FF9800
+ *   :selected2     (Dis)charge sube  Green  500  #4CAF50
+ *   :selected4     (Dis)charge baja  Red    500  #F44336
+ *
+ * Necesita la imagen graph_cap.png (circulo de 8 px) en la carpeta de imagenes del tema. */
+
 group { name: "e/fileman/default/graph/bar";
   alias: "e/graph/default/bar";
+  images.image: "graph_cap.png" COMP;
   script {
    hex(str[], len) {
      new i, val = 0;
@@ -28,13 +43,23 @@ group { name: "e/fileman/default/graph/bar";
    public message(Msg_Type:type, id, ...) {
      if ((type == MSG_STRING) && (id == 1)) {
        new cc[256];
+       new mr = -1, mg = 0, mb = 0;
 
        getsarg(2, cc, 255);
        custom_state(PART:"base", "default", 0.0);
        if (!strncmp(cc, "cc:", 3)) {
          strcpy(cc, cc[3]);
-         set_state_val(PART:"base", STATE_COLOR, 255, 255, 255, 255);
-         set_state_val(PART:"base", STATE_COLOR_CLASS, cc);
+         if      (!strcmp(cc, ":selected"))     { mr =  33; mg = 150; mb = 243; }
+         else if (!strcmp(cc, ":selected-alt")) { mr = 255; mg = 152; mb =   0; }
+         else if (!strcmp(cc, ":selected2"))    { mr =  76; mg = 175; mb =  80; }
+         else if (!strcmp(cc, ":selected4"))    { mr = 244; mg =  67; mb =  54; }
+         if (mr >= 0) {
+           set_state_val(PART:"base", STATE_COLOR, mr, mg, mb, 255);
+           set_state_val(PART:"base", STATE_COLOR_CLASS, "");
+         } else {
+           set_state_val(PART:"base", STATE_COLOR, 255, 255, 255, 255);
+           set_state_val(PART:"base", STATE_COLOR_CLASS, cc);
+         }
        } else if (!strncmp(cc, "#", 1)) {
          new r = 255, g = 255, b = 255, a = 255;
 
@@ -82,19 +107,16 @@ group { name: "e/fileman/default/graph/bar";
             fixed: 1 1;
          }
       }
-      part { name: "base"; type: RECT;
+      part { name: "base"; type: IMAGE;
          description { state: "default" 0.0;
+            rel1.to_x: "drag_base";
             rel1.to_y: "e.dragable.value";
             rel2.to: "drag_base";
+            image.normal: "graph_cap.png";
+            image.border: 4 4 4 4;
+            image.middle: SOLID;
+            fill.smooth: 1;
             color_class: "/fg/normal/filegraph/bar";
-         }
-      }
-      part { name: "top"; type: RECT;
-         description { state: "default" 0.0;
-            rel.to: "base";
-            rel2.relative: 1.0 0.0;
-            rel2.offset: -1 0;
-            color_class: "/fg/normal/filegraph/bartop";
          }
       }
    }
@@ -102,6 +124,7 @@ group { name: "e/fileman/default/graph/bar";
 
 group { name: "e/fileman/default/graph/barupdown";
   alias: "e/graph/default/barupdown";
+  images.image: "graph_cap.png" COMP;
   script {
    hex(str[], len) {
      new i, val = 0;
@@ -121,19 +144,34 @@ group { name: "e/fileman/default/graph/barupdown";
    public message(Msg_Type:type, id, ...) {
      if ((type == MSG_STRING) && ((id == 1) || (id == 2))) {
        new cc[256];
+       new mr = -1, mg = 0, mb = 0;
 
        getsarg(2, cc, 255);
        if (!strncmp(cc, "cc:", 3)) {
          strcpy(cc, cc[3]);
+         if      (!strcmp(cc, ":selected"))     { mr =  33; mg = 150; mb = 243; }
+         else if (!strcmp(cc, ":selected-alt")) { mr = 255; mg = 152; mb =   0; }
+         else if (!strcmp(cc, ":selected2"))    { mr =  76; mg = 175; mb =  80; }
+         else if (!strcmp(cc, ":selected4"))    { mr = 244; mg =  67; mb =  54; }
          if (id == 1) {
            custom_state(PART:"base", "default", 0.0);
-           set_state_val(PART:"base", STATE_COLOR, 255, 255, 255, 255);
-           set_state_val(PART:"base", STATE_COLOR_CLASS, cc);
+           if (mr >= 0) {
+             set_state_val(PART:"base", STATE_COLOR, mr, mg, mb, 255);
+             set_state_val(PART:"base", STATE_COLOR_CLASS, "");
+           } else {
+             set_state_val(PART:"base", STATE_COLOR, 255, 255, 255, 255);
+             set_state_val(PART:"base", STATE_COLOR_CLASS, cc);
+           }
            set_state(PART:"base", "custom", 0.0);
          } else {
            custom_state(PART:"base2", "default", 0.0);
-           set_state_val(PART:"base2", STATE_COLOR, 255, 255, 255, 255);
-           set_state_val(PART:"base2", STATE_COLOR_CLASS, cc);
+           if (mr >= 0) {
+             set_state_val(PART:"base2", STATE_COLOR, mr, mg, mb, 255);
+             set_state_val(PART:"base2", STATE_COLOR_CLASS, "");
+           } else {
+             set_state_val(PART:"base2", STATE_COLOR, 255, 255, 255, 255);
+             set_state_val(PART:"base2", STATE_COLOR_CLASS, cc);
+           }
            set_state(PART:"base2", "custom", 0.0);
          }
        } else if (!strncmp(cc, "#", 1)) {
@@ -199,20 +237,16 @@ group { name: "e/fileman/default/graph/barupdown";
             fixed: 1 1;
          }
       }
-      part { name: "base"; type: RECT;
+      part { name: "base"; type: IMAGE;
          description { state: "default" 0.0;
             rel.to: "drag_base";
             rel1.to_y: "e.dragable.value";
             rel2.to_y: "e.dragable.zero";
+            image.normal: "graph_cap.png";
+            image.border: 4 4 4 4;
+            image.middle: SOLID;
+            fill.smooth: 1;
             color_class: "/fg/normal/filegraph/bar";
-         }
-      }
-      part { name: "top"; type: RECT;
-         description { state: "default" 0.0;
-            rel.to: "base";
-            rel2.relative: 1.0 0.0;
-            rel2.offset: -1 0;
-            color_class: "/fg/normal/filegraph/bartop";
          }
       }
       part { name: "base2clip"; type: RECT;
@@ -222,7 +256,7 @@ group { name: "e/fileman/default/graph/barupdown";
             rel1.relative: 0.0 1.0;
          }
       }
-      part { name: "base2"; type: RECT;
+      part { name: "base2"; type: IMAGE;
          clip_to: "base2clip";
          description { state: "default" 0.0;
             rel.to: "drag_base";
@@ -230,16 +264,11 @@ group { name: "e/fileman/default/graph/barupdown";
             rel1.relative: 0.0 1.0;
             rel1.offset: 0 -1;
             rel2.to_y: "e.dragable.value";
-            color_class: "/fg/normal/filegraph/bar2"; // XXXX: add to cdc
-         }
-      }
-      part { name: "top2"; type: RECT;
-         clip_to: "base2clip";
-         description { state: "default" 0.0;
-            rel.to: "base2";
-            rel1.relative: 0.0 1.0;
-            rel1.offset: 0 -1;
-            color_class: "/fg/normal/filegraph/bartop2"; // XXXX: add to cdc
+            image.normal: "graph_cap.png";
+            image.border: 4 4 4 4;
+            image.middle: SOLID;
+            fill.smooth: 1;
+            color_class: "/fg/normal/filegraph/bar2";
          }
       }
    }
@@ -255,4 +284,3 @@ group { name: "e/fileman/default/graph/base";
       }
    }
 }
-

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Compila el tema Clarity (Enlightenment).
-# Uso: ./build.sh [-d|-l|-b] [-r] [-logo NOMBRE] [-w] [-h]
+# Uso: ./build.sh [-d|-l|-b] [-f] [-logo NOMBRE] [-h]
 
 # ---------------------------------------------------------------------------
 # Valores por defecto (Dark y default_shelf)
@@ -10,7 +10,12 @@ VARIANT="dark"
 SHELF_SOURCE="src/variants/shelf/default_shelf.edc"
 FLOAT_SUFFIX=""
 LOGO="default"
-COPY_WALLPAPERS=0
+
+# Fondo animado de cada variante (background_<variante>.edc) y sus imagenes.
+# Se copia a BG_TARGET, que es donde el tema espera el background.edc
+# (el que define el grupo e/desktop/background). AJUSTA esa ruta si tu default.edc lo incluye desde otro sitio.
+BG_TARGET="src/edc/background.edc"
+BG_ANIM_DIR="src/variants/wallpaper/animated"
 
 LOGOS_DIR="src/variants/logos"
 LOGOS_VALIDOS="default debian fedora arch mageia freebsd ubuntu mint nixos opensuse"
@@ -31,7 +36,6 @@ Opciones:
   -f, -floating       Usa el shelf redondeado (agrega "-Rounded" al nombre)
   -logo NOMBRE       Logo del boton de inicio: $LOGOS_VALIDOS
                      (copia $LOGOS_DIR/NOMBRE.png a src/m_logo.png)
-  -w, -wallpapers    Copia backgrounds/wallpaper-*.jpg a ~/.e/e/backgrounds
   -h, -help          Muestra esta ayuda
 
 Ejemplo: $0 -b -r -logo debian
@@ -62,7 +66,6 @@ while [ $# -gt 0 ]; do
             SHELF_SOURCE="src/variants/shelf/float_shelf.edc"
             FLOAT_SUFFIX="-Float"
             ;;
-        -w|-wallpapers) COPY_WALLPAPERS=1 ;;
         -logo|--logo)
             [ -n "$2" ] || { uso; error "-logo necesita un nombre ($LOGOS_VALIDOS)"; }
             LOGO="$2"
@@ -79,15 +82,15 @@ done
 # Rutas derivadas
 # ---------------------------------------------------------------------------
 COLOR_SOURCE="src/variants/colorclasses/colorclasses_${VARIANT}.edc"
-WALLPAPER="src/variants/wallpaper/wallpaper_${VARIANT}.jpg"
+BG_ANIM_SOURCE="$BG_ANIM_DIR/background_${VARIANT}.edc"
 OUTPUT="${BASE_NAME}${FLOAT_SUFFIX}.edj"
 
 # ---------------------------------------------------------------------------
 # Validaciones
 # ---------------------------------------------------------------------------
 [ -f "$COLOR_SOURCE" ] || error "No se encuentra el archivo de colores $COLOR_SOURCE"
-[ -f "$WALLPAPER" ]    || error "No se encuentra el wallpaper $WALLPAPER"
 [ -f "$SHELF_SOURCE" ] || error "No se encuentra el archivo de shelf $SHELF_SOURCE"
+[ -f "$BG_ANIM_SOURCE" ] || error "No se encuentra el fondo animado $BG_ANIM_SOURCE"
 
 if [ -n "$LOGO" ]; then
     es_logo_valido "$LOGO" || error "logo desconocido '$LOGO' (opciones: $LOGOS_VALIDOS)"
@@ -98,26 +101,24 @@ fi
 # Preparar archivos
 # ---------------------------------------------------------------------------
 cp "$COLOR_SOURCE" src/colorclasses.edc || error "no se pudo copiar $COLOR_SOURCE"
-cp "$WALLPAPER" src/m_wallpaper.png     || error "no se pudo copiar $WALLPAPER"
 
 cp "$SHELF_SOURCE" src/edc/shelf.edc    || error "no se pudo copiar $SHELF_SOURCE"
 echo "Usando shelf: $SHELF_SOURCE"
+
+# Fondo de pantalla del tema: el fondo animado de la variante
+cp "$BG_ANIM_SOURCE" "$BG_TARGET" || error "no se pudo copiar $BG_ANIM_SOURCE"
+echo "Usando fondo animado: $BG_ANIM_SOURCE"
 
 if [ -n "$LOGO" ]; then
     cp "$LOGOS_DIR/$LOGO.png" src/m_logo.png || error "no se pudo copiar el logo $LOGO"
     echo "Usando logo: $LOGOS_DIR/$LOGO.png"
 fi
 
-if [ "$COPY_WALLPAPERS" -eq 1 ]; then
-    mkdir -p "$HOME/.e/e/backgrounds"
-    cp backgrounds/wallpaper-*.jpg "$HOME/.e/e/backgrounds" || error "no se pudieron copiar los wallpapers"
-    echo "Wallpapers copiados en ~/.e/e/backgrounds"
-fi
-
 # ---------------------------------------------------------------------------
 # Compilar el tema
 # ---------------------------------------------------------------------------
-if edje_cc -id src -fd src -sd src src/default.edc -o "$OUTPUT"; then
+# Las imagenes del fondo animado se buscan en su propia carpeta (edje_cc admite varios -id)
+if edje_cc -id src -id "$BG_ANIM_DIR" -fd src -sd src src/default.edc -o "$OUTPUT"; then
     echo "¡Tema compilado con éxito: $OUTPUT!"
 else
     error "fallo la compilacion de $OUTPUT"

@@ -1,6 +1,5 @@
 *.edj
 src/colorclasses.edc
-src/m_wallpaper.png
+src/wallpaper.png
 src/edc/shelf.edc
 src/m_logo.png
-src/edc/background.edc

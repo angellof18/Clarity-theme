@@ -14,8 +14,8 @@ LOGO="default"
 # Fondo animado de cada variante (background_<variante>.edc) y sus imagenes.
 # Se copia a BG_TARGET, que es donde el tema espera el background.edc
 # (el que define el grupo e/desktop/background). AJUSTA esa ruta si tu default.edc lo incluye desde otro sitio.
-BG_TARGET="src/edc/background.edc"
-BG_ANIM_DIR="src/variants/wallpaper/animated"
+BG_TARGET="src/wallpaper.png"
+BG_DIR="src/variants/wallpaper"
 
 LOGOS_DIR="src/variants/logos"
 LOGOS_VALIDOS="default debian fedora arch mageia freebsd ubuntu mint nixos opensuse"
@@ -82,7 +82,7 @@ done
 # Rutas derivadas
 # ---------------------------------------------------------------------------
 COLOR_SOURCE="src/variants/colorclasses/colorclasses_${VARIANT}.edc"
-BG_ANIM_SOURCE="$BG_ANIM_DIR/background_${VARIANT}.edc"
+BG_SOURCE="$BG_DIR/clarity_${VARIANT}.png"
 OUTPUT="${BASE_NAME}${FLOAT_SUFFIX}.edj"
 
 # ---------------------------------------------------------------------------
@@ -90,7 +90,7 @@ OUTPUT="${BASE_NAME}${FLOAT_SUFFIX}.edj"
 # ---------------------------------------------------------------------------
 [ -f "$COLOR_SOURCE" ] || error "No se encuentra el archivo de colores $COLOR_SOURCE"
 [ -f "$SHELF_SOURCE" ] || error "No se encuentra el archivo de shelf $SHELF_SOURCE"
-[ -f "$BG_ANIM_SOURCE" ] || error "No se encuentra el fondo animado $BG_ANIM_SOURCE"
+[ -f "$BG_SOURCE" ] || error "No se encuentra el fondo de pantalla $BG_SOURCE"
 
 if [ -n "$LOGO" ]; then
     es_logo_valido "$LOGO" || error "logo desconocido '$LOGO' (opciones: $LOGOS_VALIDOS)"
@@ -106,8 +106,8 @@ cp "$SHELF_SOURCE" src/edc/shelf.edc    || error "no se pudo copiar $SHELF_SOURC
 echo "Usando shelf: $SHELF_SOURCE"
 
 # Fondo de pantalla del tema: el fondo animado de la variante
-cp "$BG_ANIM_SOURCE" "$BG_TARGET" || error "no se pudo copiar $BG_ANIM_SOURCE"
-echo "Usando fondo animado: $BG_ANIM_SOURCE"
+cp "$BG_SOURCE" "$BG_TARGET" || error "no se pudo copiar $BG_SOURCE"
+echo "Usando fondo de pantalla: $BG_SOURCE"
 
 if [ -n "$LOGO" ]; then
     cp "$LOGOS_DIR/$LOGO.png" src/m_logo.png || error "no se pudo copiar el logo $LOGO"

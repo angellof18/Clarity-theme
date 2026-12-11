@@ -79,7 +79,6 @@ group { name: "e/modules/packagekit/icon/security";
 group { name: "e/modules/packagekit/main";
    max: 160 160;
    images.image: "pkg-err.png" COMP;
-   images.image: "update-available.png" COMP;
    parts {
       // Icono de "buscando/actualizando": gira (el propio icono)
       part { name: "base";
@@ -134,7 +133,7 @@ group { name: "e/modules/packagekit/main";
             rel2.relative: 0.875 0.875;
             aspect: 1.0 1.0; aspect_preference: BOTH;
             color_class: ":fg";
-            image.normal: "update-available.png";
+            image.normal: "i-update-available";
             visible: 0;
          }
          description { state: "running" 0.0;
@@ -152,16 +151,6 @@ group { name: "e/modules/packagekit/main";
          description { state: "error" 0.0;
             inherit: "default" 0.0;
             visible: 1;
-         }
-      }
-      part { name: "num_updates"; type: TEXT;
-         scale: 1;
-         description { state: "default" 0.0;
-            rel1.relative: (8/40) (8/40);
-            rel2.relative: (32/40) (32/40);
-            color_class: ":fg";
-            text { font: FN; size: 10;
-            }
          }
       }
       part { name: "status";
@@ -183,7 +172,7 @@ group { name: "e/modules/packagekit/main";
          }
          description { state: "error" 0.0;
             inherit: "default" 0.0;
-            visible: 1;
+            visible: 0;
             rel1.relative: (15/40) (15/40);
             rel2.relative: (25/40) (25/40);
             image.normal: "pkg-err.png";

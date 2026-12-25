@@ -72,8 +72,9 @@ I160("music_control", "music-control")
 I160("i-clipboard", "clipboard")
 
 //Others
-I160("i-maximize", "maximize")
-I160("i-minimize", "minimize")
+I060("i-restore", "restore")
+I060("i-maximize", "maximize")
+I060("i-minimize", "minimize")
 I160("i-pan-r", "pan-r")
 I160("i-pan-l", "pan-l")
 I160("i-pan-u", "pan-u")

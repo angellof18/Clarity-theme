@@ -145,6 +145,7 @@ group { name: "e/widgets/border/default/border";
    IMAGE_RING("ringb", 160)
    IMAGE_RING("ringc", 160)
 
+   images.image: "win_square.png" COMP;
    images.image: "win_shad_flat.png" COMP;
    images.image: "win_shad_rounded.png" COMP;
    images.image: "win_rounded_top.png" COMP;
@@ -236,6 +237,33 @@ group { name: "e/widgets/border/default/border";
             rel2.offset: -1 2;
             image.normal: "win_rounded_top.png";
             image.border: 12 12 12 0;
+            image.middle: SOLID;
+            color_class: "/bg/normal/titlebar";
+            offscale;
+         }
+         description { state: "focused" 0.0;
+            inherit: "default" 0.0;
+            color_class: "/bg/selected/titlebar";
+         }
+      }
+      /* MAX-SQUARE */
+      part { name: "sq_clip"; type: RECT; mouse_events: 0;
+         description { state: "default" 0.0;
+            color: 255 255 255 0;
+         }
+         description { state: "max" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 255;
+         }
+      }
+      part { name: "top_bg_sq"; type: IMAGE; mouse_events: 0;
+         clip_to: "sq_clip";
+         scale: 1;
+         description { state: "default" 0.0;
+            rel2.to_y: "e.text.title";
+            rel2.offset: -1 2;
+            image.normal: "win_square.png";
+            image.border: 0 0 0 0;
             image.middle: SOLID;
             color_class: "/bg/normal/titlebar";
             offscale;
@@ -785,6 +813,7 @@ group { name: "e/widgets/border/default/border";
          action: STATE_SET "focused" 0.0;
          target: "top";
          target: "top_bg";
+         target: "top_bg_sq";
          target: "bottom_bar";
          target: "shadow_clip";
          target: "e.text.title";
@@ -795,6 +824,7 @@ group { name: "e/widgets/border/default/border";
          action: STATE_SET "default" 0.0;
          target: "top";
          target: "top_bg";
+         target: "top_bg_sq";
          target: "bottom_bar";
          target: "shadow_clip";
          target: "e.text.title";
@@ -883,6 +913,7 @@ group { name: "e/widgets/border/default/border";
          target: "e.event.resize.bl";
          target: "e.event.resize.b";
          target: "e.event.resize.br";
+         target: "sq_clip";
       }
       program { signal: "e,action,unmaximize*"; source: "e";
          action: STATE_SET "default" 0.0;
@@ -891,6 +922,7 @@ group { name: "e/widgets/border/default/border";
          target: "e.event.resize.bl";
          target: "e.event.resize.b";
          target: "e.event.resize.br";
+         target: "sq_clip";
       }
       program { signal: "mouse,down,*"; source: "e.event.close";
          action: STATE_SET "selected" 0.0;

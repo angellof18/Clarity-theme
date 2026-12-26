@@ -137,7 +137,9 @@ group { name: "e/widgets/border/volume";
 group { name: "e/widgets/border/default/border";
    /* WIN-BUTTONS */
    images {
-      image: "win_btn_hover.png" COMP;
+      image: "win_btn_rect.png" COMP;
+      image: "win_btn_close.png" COMP;
+      image: "win_btn_close_tr2.png" COMP;
    }
    alias: "e/widgets/border/shaped/border";
 
@@ -366,16 +368,59 @@ group { name: "e/widgets/border/default/border";
          }
       }
       /* Фон кнопки close1 */
+      /* WIN-BTN-SQUARE-MAX */
+      part { name: "btn_rd_clip"; type: RECT; mouse_events: 0;
+         description { state: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "max" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 0;
+         }
+      }
+      part { name: "btn_sq_clip"; type: RECT; mouse_events: 0;
+         description { state: "default" 0.0;
+            color: 255 255 255 0;
+         }
+         description { state: "max" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 255;
+         }
+      }
       part { name: "close_bg1"; type: IMAGE; mouse_events: 0;
+         clip_to: "btn_rd_clip";
          scale: 1;
          description { state: "default" 0.0;
-            image.normal: "win_btn_hover.png";
-            image.border: 7 7 7 7;
+            image.normal: "win_btn_close_tr2.png";
+            image.border: 12 12 12 12;
             image.middle: SOLID;
             fill.smooth: 1;
             rel.to: "e.event.close";
-            rel1.offset: 3 3;
-            rel2.offset: -4 -4;
+            rel1.offset: 0 0;
+            rel2.offset: -1 -1;
+            color_class: "/bg/hover/titlebar/buttons/close";
+            color: 232 65 65 0;
+         }
+         description { state: "hover" 0.0;
+            inherit: "default" 0.0;
+            color: 232 65 65 255;
+         }
+         description { state: "selected" 0.0;
+            inherit: "default" 0.0;
+            color: 232 65 65 205;
+         }
+      }
+      part { name: "close_bg1_sq"; type: IMAGE; mouse_events: 0;
+         clip_to: "btn_sq_clip";
+         scale: 1;
+         description { state: "default" 0.0;
+            image.normal: "win_square.png";
+            image.border: 0 0 0 0;
+            image.middle: SOLID;
+            fill.smooth: 1;
+            rel.to: "e.event.close";
+            rel1.offset: 0 0;
+            rel2.offset: -1 -1;
             color_class: "/bg/hover/titlebar/buttons/close";
             color: 232 65 65 0;
          }
@@ -411,13 +456,13 @@ group { name: "e/widgets/border/default/border";
       part { name: "max_bg1"; type: IMAGE; mouse_events: 0;
          scale: 1;
          description { state: "default" 0.0;
-            image.normal: "win_btn_hover.png";
-            image.border: 7 7 7 7;
+            image.normal: "win_square.png";
+            image.border: 0 0 0 0;
             image.middle: SOLID;
             fill.smooth: 1;
             rel.to: "e.event.maximize";
-            rel1.offset: 3 3;
-            rel2.offset: -4 -4;
+            rel1.offset: 0 0;
+            rel2.offset: -1 -1;
             color_class: ":selected";
             color: 255 255 255 0;
          }
@@ -430,11 +475,67 @@ group { name: "e/widgets/border/default/border";
             color: 255 255 255 150;
          }
       }
-      part { name: "max1"; mouse_events: 0;
+      /* RESTORE-ICON */
+      part { name: "nm_clip1"; type: RECT; mouse_events: 0;
          clip_to: "clip1";
+         description { state: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "max" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 0;
+         }
+      }
+      part { name: "rs_clip1"; type: RECT; mouse_events: 0;
+         clip_to: "clip1";
+         description { state: "default" 0.0;
+            color: 255 255 255 0;
+         }
+         description { state: "max" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 255;
+         }
+      }
+      part { name: "nm_clip2"; type: RECT; mouse_events: 0;
+         clip_to: "clip2";
+         description { state: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "max" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 0;
+         }
+      }
+      part { name: "rs_clip2"; type: RECT; mouse_events: 0;
+         clip_to: "clip2";
+         description { state: "default" 0.0;
+            color: 255 255 255 0;
+         }
+         description { state: "max" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 255;
+         }
+      }
+      part { name: "max1"; mouse_events: 0;
+         clip_to: "nm_clip1";
          scale: 1;
          description { state: "default" 0.0;
             image.normal: "i-maximize";
+            rel.to: "e.event.maximize";
+            min: 15 15; max: 15 15;
+            fixed: 1 1;
+            color_class: "/fg/normal/titlebar/buttons/maximize";
+         }
+         description { state: "selected" 0.0;
+            inherit: "default" 0.0;
+            color_class: "/fg/selected/titlebar/buttons/maximize";
+         }
+      }
+      part { name: "max1r"; mouse_events: 0;
+         clip_to: "rs_clip1";
+         scale: 1;
+         description { state: "default" 0.0;
+            image.normal: "i-restore";
             rel.to: "e.event.maximize";
             min: 15 15; max: 15 15;
             fixed: 1 1;
@@ -449,13 +550,13 @@ group { name: "e/widgets/border/default/border";
       part { name: "min_bg1"; type: IMAGE; mouse_events: 0;
          scale: 1;
          description { state: "default" 0.0;
-            image.normal: "win_btn_hover.png";
-            image.border: 7 7 7 7;
+            image.normal: "win_square.png";
+            image.border: 0 0 0 0;
             image.middle: SOLID;
             fill.smooth: 1;
             rel.to: "e.event.minimize";
-            rel1.offset: 3 3;
-            rel2.offset: -4 -4;
+            rel1.offset: 0 0;
+            rel2.offset: -1 -1;
             color_class: ":selected";
             color: 255 255 255 0;
          }
@@ -504,10 +605,25 @@ group { name: "e/widgets/border/default/border";
          }
       }
       part { name: "max2"; mouse_events: 0;
-         clip_to: "clip2";
+         clip_to: "nm_clip2";
          scale: 1;
          description { state: "default" 0.0;
             image.normal: "i-maximize";
+            rel.to: "e.event.maximize";
+            min: 15 15; max: 15 15;
+            fixed: 1 1;
+            color_class: "/fg/selected/titlebar/buttons/maximize";
+         }
+         description { state: "selected" 0.0;
+            inherit: "default" 0.0;
+            color_class: "/fg/selected-pressed/titlebar/buttons/maximize";
+         }
+      }
+      part { name: "max2r"; mouse_events: 0;
+         clip_to: "rs_clip2";
+         scale: 1;
+         description { state: "default" 0.0;
+            image.normal: "i-restore";
             rel.to: "e.event.maximize";
             min: 15 15; max: 15 15;
             fixed: 1 1;
@@ -553,40 +669,40 @@ group { name: "e/widgets/border/default/border";
          description { state: "default" 0.0;
             fixed: 1 0;
             rel1.relative: 1.0 0.0;
-            rel1.offset: -8 0;
+            rel1.offset: -1 0;
             rel2.relative: 1.0 1.0;
-            rel2.offset: -8 0;
+            rel2.offset: -1 -1;
             rel2.to_y: "top";
             align: 1.0 0.5;
-            aspect: 1.0 1.0; aspect_preference: VERTICAL;
+            aspect: 1.4 1.4; aspect_preference: VERTICAL;
             color: 0 0 0 0; // no cc
          }
       }
       part { name: "e.event.maximize"; type: RECT;
          description { state: "default" 0.0;
             rel1.relative: 0.0 0.0;
-            rel1.offset: -4 0;
+            rel1.offset: -1 0;
             rel1.to_x: "e.event.close";
             rel2.relative: 0.0 1.0;
-            rel2.offset: -4 0;
+            rel2.offset: -1 -1;
             rel2.to_y: "top";
             rel2.to_x: "e.event.close";
             align: 1.0 0.5;
-            aspect: 1.0 1.0; aspect_preference: VERTICAL;
+            aspect: 1.4 1.4; aspect_preference: VERTICAL;
             color: 0 0 0 0; // no cc
          }
       }
       part { name: "e.event.minimize"; type: RECT;
          description { state: "default" 0.0;
             rel1.relative: 0.0 0.0;
-            rel1.offset: -4 0;
+            rel1.offset: -1 0;
             rel1.to_x: "e.event.maximize";
             rel2.relative: 0.0 1.0;
-            rel2.offset: -4 0;
+            rel2.offset: -1 -1;
             rel2.to_y: "top";
             rel2.to_x: "e.event.maximize";
             align: 1.0 0.5;
-            aspect: 1.0 1.0; aspect_preference: VERTICAL;
+            aspect: 1.4 1.4; aspect_preference: VERTICAL;
             color: 0 0 0 0; // no cc
          }
       }
@@ -914,6 +1030,12 @@ group { name: "e/widgets/border/default/border";
          target: "e.event.resize.b";
          target: "e.event.resize.br";
          target: "sq_clip";
+         target: "btn_rd_clip";
+         target: "btn_sq_clip";
+         target: "nm_clip1";
+         target: "rs_clip1";
+         target: "nm_clip2";
+         target: "rs_clip2";
       }
       program { signal: "e,action,unmaximize*"; source: "e";
          action: STATE_SET "default" 0.0;
@@ -923,6 +1045,12 @@ group { name: "e/widgets/border/default/border";
          target: "e.event.resize.b";
          target: "e.event.resize.br";
          target: "sq_clip";
+         target: "btn_rd_clip";
+         target: "btn_sq_clip";
+         target: "nm_clip1";
+         target: "rs_clip1";
+         target: "nm_clip2";
+         target: "rs_clip2";
       }
       program { signal: "mouse,down,*"; source: "e.event.close";
          action: STATE_SET "selected" 0.0;
@@ -937,12 +1065,16 @@ group { name: "e/widgets/border/default/border";
       program { signal: "mouse,down,*"; source: "e.event.maximize";
          action: STATE_SET "selected" 0.0;
          target: "max1";
+         target: "max1r";
          target: "max2";
+         target: "max2r";
       }
       program { signal: "mouse,up,*"; source: "e.event.maximize";
          action: STATE_SET "default" 0.0;
          target: "max1";
+         target: "max1r";
          target: "max2";
+         target: "max2r";
       }
       program { signal: "mouse,down,*"; source: "e.event.minimize";
          action: STATE_SET "selected" 0.0;
@@ -958,6 +1090,7 @@ group { name: "e/widgets/border/default/border";
          action: STATE_SET "hover" 0.0;
          transition: DECELERATE 0.12;
          target: "close_bg1";
+         target: "close_bg1_sq";
          target: "close1";
          target: "close2";
       }
@@ -965,6 +1098,7 @@ group { name: "e/widgets/border/default/border";
          action: STATE_SET "default" 0.0;
          transition: SINUSOIDAL 0.14;
          target: "close_bg1";
+         target: "close_bg1_sq";
          target: "close1";
          target: "close2";
       }
@@ -972,6 +1106,7 @@ group { name: "e/widgets/border/default/border";
          action: STATE_SET "selected" 0.0;
          transition: LINEAR 0.05;
          target: "close_bg1";
+         target: "close_bg1_sq";
       }
       program { signal: "mouse,in"; source: "e.event.maximize";
          action: STATE_SET "hover" 0.0;
@@ -1007,6 +1142,7 @@ group { name: "e/widgets/border/default/border";
          action: STATE_SET "hover" 0.0;
          transition: DECELERATE 0.08;
          target: "close_bg1";
+         target: "close_bg1_sq";
       }
       program { signal: "mouse,up,*"; source: "e.event.maximize";
          action: STATE_SET "hover" 0.0;

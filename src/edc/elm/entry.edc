@@ -144,6 +144,9 @@ group { name: "elm/scroller/entry/default";
 }
 
 group { name: "elm/scroller/entry_single/default";
+   /* ENTRY-SIDE-PAD */
+   /* ENTRY-FOCUS */
+   images.image: "win_focus_ring.png" COMP;
    alias: "elm/scroller/entry_single/combobox_vertical/default";
    images.image: "shadow_circle_vert.png" COMP;
    images.image: "win_rounded.png" COMP;
@@ -202,9 +205,25 @@ group { name: "elm/scroller/entry_single/default";
             image.border: 12 12 12 12;
             image.middle: SOLID;
             fill.smooth: 0;
-	 rel1.offset: 3 2;
-	 rel2.offset: -3 -2;
+	 rel1.offset: 2 2;
+	 rel2.offset: -3 -3;
             color_class: "/bg/normal/entry";
+         }
+      }
+      part { name: "focus_line"; mouse_events: 0;
+         scale: 1;
+         description { state: "default" 0.0;
+            rel.to: "bg";
+            image.normal: "win_focus_ring.png";
+            image.border: 12 12 12 12;
+            image.middle: NONE;
+            fill.smooth: 0;
+            color_class: ":selected";
+            color: 255 255 255 0;
+         }
+         description { state: "focused" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 255;
          }
       }
       part { name: "elm.swallow.background"; type: SWALLOW;
@@ -238,7 +257,7 @@ group { name: "elm/scroller/entry_single/default";
             inherit: "default" 0.0;
             rel1.offset: 0 -3;
             color: 255 255 255 255; // no cc
-            visible: 1;
+            visible: 0;
          }
       }
       program { signal: "elm,action,focus_highlight,show"; source: "elm";
@@ -251,6 +270,24 @@ group { name: "elm/scroller/entry_single/default";
          transition: DECELERATE 0.2;
          target: "glow";
       }
+      /* ENTRY-FOCUS-SIGNAL */
+      /* ENTRY-FOCUS-DEBOUNCE */
+      program { name: "ef_on"; signal: "elm,action,focus"; source: "elm";
+         in: 0.08 0.0;
+         action: STATE_SET "focused" 0.0;
+         transition: DECELERATE 0.15;
+         target: "focus_line";
+      }
+      program { name: "ef_off"; signal: "elm,action,unfocus"; source: "elm";
+         action: ACTION_STOP;
+         target: "ef_on";
+         after: "ef_off2";
+      }
+      program { name: "ef_off2";
+         action: STATE_SET "default" 0.0;
+         transition: DECELERATE 0.15;
+         target: "focus_line";
+      }
 
       part { name: "elm.swallow.content"; type: SWALLOW;
          scale: 1;
@@ -258,10 +295,10 @@ group { name: "elm/scroller/entry_single/default";
          description { state: "default" 0.0;
             rel1.to_x: "elm.swallow.icon";
             rel1.relative: 1.0 0.0;
-            rel1.offset: 2 2;
+            rel1.offset: 5 8;
             rel2.to_x: "elm.swallow.end";
             rel2.relative: 0.0 1.0;
-            rel2.offset: -3 -3;
+            rel2.offset: -6 -9;
             offscale;
          }
       }

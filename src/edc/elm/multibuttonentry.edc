@@ -63,6 +63,10 @@ group { name: "elm/multibuttonentry/guidetext/default";
 }
 
 group { name: "elm/multibuttonentry/btn/default";
+   /* MBE-NOPRESS */
+   /* MBE-FADE */
+   /* MBE-TABS */
+   images.image: "win_rounded_tab.png" COMP;
    styles {
       style { name: "multibuttonentry_textblock_style";
          base: "font="FN" align=0.5 font_size=10 color=#fff text_class=multibuttonentry_item ellipsis=1.0"; // no cc for color
@@ -79,9 +83,13 @@ group { name: "elm/multibuttonentry/btn/default";
    }
 
    parts {
-      part { name: "base"; type: RECT;
+      part { name: "base"; type: IMAGE;
          scale: 1;
          description { state: "default" 0.0;
+            image.normal: "win_rounded_tab.png";
+            image.border: 9 9 9 9;
+            image.middle: SOLID;
+            fill.smooth: 0;
             color_class: "/bg/normal/multibuttonentry/button";
             rel1.offset: 2 2;
             rel2.offset: -3 -3;
@@ -89,7 +97,28 @@ group { name: "elm/multibuttonentry/btn/default";
          }
          description { state: "pressed" 0.0;
             inherit: "default" 0.0;
-            color_class: "/bg/pressed/multibuttonentry/button";
+            color_class: "/bg/normal/multibuttonentry/button";
+         }
+      }
+      part { name: "sel"; type: IMAGE; mouse_events: 0;
+         scale: 1;
+         description { state: "default" 0.0;
+            image.normal: "win_rounded_tab.png";
+            image.border: 9 9 9 9;
+            image.middle: SOLID;
+            fill.smooth: 0;
+            rel1.offset: 2 2;
+            rel2.offset: -3 -3;
+            color_class: ":selected";
+            color: 255 255 255 0;
+            offscale;
+         }
+         description { state: "focused" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "unfocused" 0.0;
+            inherit: "default" 0.0;
          }
       }
       part { name: "glow"; type: RECT; mouse_events: 0;
@@ -104,13 +133,26 @@ group { name: "elm/multibuttonentry/btn/default";
          description { state: "focused" 0.0;
             inherit: "default" 0.0;
             min: 0 5;
-            visible: 1;
+            visible: 0;
+         }
+         description { state: "unfocused" 0.0;
+            inherit: "default" 0.0;
+         }
+      }
+      part { name: "close_clip"; type: RECT; mouse_events: 0;
+         description { state: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "focused" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 0;
          }
          description { state: "unfocused" 0.0;
             inherit: "default" 0.0;
          }
       }
       part { name: "close"; mouse_events: 0;
+         clip_to: "close_clip";
          scale;
          description { state: "default" 0.0;
             image.normal: "i-close";
@@ -123,6 +165,24 @@ group { name: "elm/multibuttonentry/btn/default";
          description { state: "clicked" 0.0;
             inherit: "default" 0.0;
             color_class: "/fg/pressed/multibuttonentry/button/delete";
+         }
+      }
+      part { name: "close_sel"; mouse_events: 0;
+         scale;
+         description { state: "default" 0.0;
+            image.normal: "i-close";
+            rel.to: "del";
+            min: 15 15;
+            max: 15 15;
+            fixed: 1 1;
+            color: 255 255 255 0;
+         }
+         description { state: "focused" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "unfocused" 0.0;
+            inherit: "default" 0.0;
          }
       }
       part { name: "del"; type: RECT;
@@ -157,7 +217,20 @@ group { name: "elm/multibuttonentry/btn/default";
             offscale;
          }
       }
+      part { name: "txt_clip"; type: RECT; mouse_events: 0;
+         description { state: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "focused" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 0;
+         }
+         description { state: "unfocused" 0.0;
+            inherit: "default" 0.0;
+         }
+      }
       part { name: "text"; type: TEXTBLOCK; mouse_events: 0;
+         clip_to: "txt_clip";
          scale: 1;
          description { state: "default" 0.0;
             rel.to: "elm.btn.text";
@@ -172,11 +245,32 @@ group { name: "elm/multibuttonentry/btn/default";
          }
          description { state: "pressed" 0.0;
             inherit: "default";
-            color_class: "/fg/pressed/multibuttonentry/text/button";
+            color_class: "/fg/normal/multibuttonentry/text/button";
          }
          description { state: "disabled" 0.0;
             inherit: "default";
             color_class: "/fg/disabled/multibuttonentry/text/button";
+         }
+      }
+      part { name: "text_sel"; type: TEXTBLOCK; mouse_events: 0;
+         scale: 1;
+         description { state: "default" 0.0;
+            rel.to: "elm.btn.text";
+            align: 0.0 0.5;
+            text { style: "multibuttonentry_textblock_style";
+               text_source: "elm.btn.text";
+               min: 0 1;
+               align: 0.0 0.5;
+               text_class: "multibuttonentry_item_text";
+            }
+            color: 255 255 255 0;
+         }
+         description { state: "focused" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "unfocused" 0.0;
+            inherit: "default" 0.0;
          }
       }
    }
@@ -192,11 +286,21 @@ group { name: "elm/multibuttonentry/btn/default";
          action: STATE_SET "default" 0.0;
          transition: SINUSOIDAL 0.2;
          target: "glow";
+         target: "sel";
+         target: "txt_clip";
+         target: "text_sel";
+         target: "close_clip";
+         target: "close_sel";
       }
       program { signal: "elm,state,focused"; source: "elm";
          action: STATE_SET "focused" 0.0;
          transition: SINUSOIDAL 0.2;
          target: "glow";
+         target: "sel";
+         target: "txt_clip";
+         target: "text_sel";
+         target: "close_clip";
+         target: "close_sel";
       }
       program { signal: "elm,state,enabled"; source: "elm";
          script {
@@ -217,7 +321,13 @@ group { name: "elm/multibuttonentry/btn/default";
       }
       program { signal: "elm,state,unfocused"; source: "elm";
          action: STATE_SET "unfocused" 0.0;
+         transition: SINUSOIDAL 0.2;
          target: "glow";
+         target: "sel";
+         target: "txt_clip";
+         target: "text_sel";
+         target: "close_clip";
+         target: "close_sel";
       }
       program { signal: "mouse,down,1"; source: "base";
          script {

@@ -651,7 +651,7 @@ group { name: "e/comp/effects/iconify/default";
          source: "e";
          filter: "mover" "default";
          action: STATE_SET "custom" 0.0;
-         transition: CUBIC_BEZIER 0.32 0.4 0.0 0.2 1.0 USE_DURATION_FACTOR 1 CURRENT;
+         transition: CUBIC_BEZIER 0.29 0.4 0.0 0.2 1.0 USE_DURATION_FACTOR 1 CURRENT;
          target: "mover";
          after: "done";
       }
@@ -661,7 +661,7 @@ group { name: "e/comp/effects/iconify/default";
          source: "e";
          filter: "mover" "custom";
          action: STATE_SET "default" 0.0;
-         transition: CUBIC_BEZIER 0.28 0.0 0.0 0.2 1.0 USE_DURATION_FACTOR 1 CURRENT;
+         transition: CUBIC_BEZIER 0.25 0.0 0.0 0.2 1.0 USE_DURATION_FACTOR 1 CURRENT;
          target: "mover";
          after: "done";
       }
@@ -671,8 +671,8 @@ group { name: "e/comp/effects/iconify/default";
          source: "e";
          filter: "fade" "default";
          action: STATE_SET "faded" 0.0;
-         in: 0.06 0.0;
-         transition: CUBIC_BEZIER 0.22 0.4 0.0 1.0 1.0 USE_DURATION_FACTOR 1 CURRENT;
+         in: 0.05 0.0;
+         transition: CUBIC_BEZIER 0.2 0.4 0.0 1.0 1.0 USE_DURATION_FACTOR 1 CURRENT;
          target: "fade";
       }
       program {
@@ -681,7 +681,7 @@ group { name: "e/comp/effects/iconify/default";
          source: "e";
          filter: "fade" "faded";
          action: STATE_SET "default" 0.0;
-         transition: CUBIC_BEZIER 0.2 0.0 0.0 0.2 1.0 USE_DURATION_FACTOR 1 CURRENT;
+         transition: CUBIC_BEZIER 0.18 0.0 0.0 0.2 1.0 USE_DURATION_FACTOR 1 CURRENT;
          target: "fade";
       }
       program {

@@ -1,6 +1,8 @@
 group { name: "e/widgets/radio";
+   images.image: "radio_ring.png" COMP;
+   images.image: "radio_sel.png" COMP;
    parts {
-      part { name: "base"; mouse_events: 0;
+      part { name: "base"; mouse_events: 0; // RADIO-E-FLAT
          scale: 1;
          description { state: "default" 0.0;
             color_class: "/bg/normal/radio/base";
@@ -9,10 +11,14 @@ group { name: "e/widgets/radio";
             rel1.offset: 3 3;
             rel2.offset: 3 -4;
             rel2.relative: 0.0 1.0;
-            image.normal: "i-radio";
+            image.normal: "radio_ring.png";
             align: 0.0 0.5;
             offscale;
             fixed: 1 1;
+         }
+         description { state: "hover" 0.0;
+            inherit: "default" 0.0;
+            color_class: ":selected";
          }
          description { state: "disabled" 0.0;
             inherit: "default" 0.0;
@@ -27,22 +33,20 @@ group { name: "e/widgets/radio";
             color: 255 255 255 153; // no cc
          }
       }
-      part { name: "indicator"; mouse_events: 0;
+      part { name: "indicator"; mouse_events: 0; // RADIO-E-FLAT
          clip_to: "clip";
          description { state: "default" 0.0;
             rel.to: "base";
-            image.normal: "i-radio";
-            color_class: "/fg/normal/radio/radio";
+            image.normal: "radio_sel.png";
+            color_class: ":selected";
             visible: 0;
          }
          description { state: "selected" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/normal/radio/radio";
             visible: 1;
          }
          description { state: "pressed" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/selected/radio/radio";
             visible: 1;
          }
       }
@@ -117,6 +121,14 @@ group { name: "e/widgets/radio";
          target: "clip";
          target: "e.text.label";
          target: "event";
+      }
+      program { signal: "mouse,in"; source: "event"; // RADIO-E-FLAT
+         action: STATE_SET "hover" 0.0; transition: LINEAR 0.1;
+         target: "base";
+      }
+      program { signal: "mouse,out"; source: "event";
+         action: STATE_SET "default" 0.0; transition: LINEAR 0.1;
+         target: "base";
       }
    }
 }

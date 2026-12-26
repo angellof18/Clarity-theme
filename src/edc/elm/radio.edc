@@ -1,4 +1,7 @@
 group { name: "elm/radio/base/default";
+   images.image: "radio_ring.png" COMP;
+   images.image: "radio_dot.png" COMP;
+   images.image: "radio_sel.png" COMP;
 #define SELECTED 8
    script {
       BUTTONMODE_SCRIPT
@@ -90,26 +93,29 @@ group { name: "elm/radio/base/default";
          desc { "disabled"; inherit;
          }
       }
-      part { name: "ck_bg";
+      part { name: "ck_bg"; // RADIO-FLAT
          scale: 1;
          description { state: "default" 0.0;
             fixed: 1 1;
             rel.to: "base";
-            image.normal: "i-radio";
+            image.normal: "radio_ring.png";
             min: 15 15;
             max: 15 15;
             color_class: "/bg/normal/radio/base";
+         }
+         desc { "hover"; inherit;
+            color_class: ":selected";
          }
          desc { "disabled"; inherit;
             color_class: "/bg/disabled/radio/base";
          }
       }
-      part { name: "ck_check";
+      part { name: "ck_check"; // RADIO-FLAT
          scale: 1;
          description { state: "default" 0.0;
-            color_class: "/fg/selected/radio/radio";
+            color_class: ":selected";
             rel.to: "base";
-            image.normal: "i-radio";
+            image.normal: "radio_sel.png";
             min: 15 15;
             max: 15 15;
             fixed: 1 1;
@@ -123,13 +129,14 @@ group { name: "elm/radio/base/default";
             visible: 0;
          }
       }
-      part { name: "ck_press";
+      part { name: "ck_press"; // RADIO-FLAT
          scale: 1;
          description { state: "default" 0.0;
-            color_class: "/fg/pressed/radio/radio";
+            color: 255 255 255 110;
+            color_class: ":selected";
             fixed: 1 1;
             rel.to: "base";
-            image.normal: "i-radio";
+            image.normal: "radio_dot.png";
             min: 15 15;
             max: 15 15;
             visible: 0;
@@ -292,6 +299,14 @@ group { name: "elm/radio/base/default";
       program { signal: "mouse,up,1"; source: "event";
          action: STATE_SET "default" 0.0;
          target: "ck_press";
+      }
+      program { signal: "mouse,in"; source: "event"; // RADIO-FLAT
+         action: STATE_SET "hover" 0.0; transition: LINEAR 0.1;
+         target: "ck_bg";
+      }
+      program { signal: "mouse,out"; source: "event";
+         action: STATE_SET "default" 0.0; transition: LINEAR 0.1;
+         target: "ck_bg";
       }
    }
 }

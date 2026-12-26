@@ -314,6 +314,7 @@ group { name: "e/comp/effects/auto/zoom";
 }
 
 group { name: "e/comp/effects/auto/blend";
+   /* SMOOTH-ANIM */
    //data.item: "noclip" "1"; //setting this prevents object from being clipped to its zone during effect
    script {
       public message(Msg_Type:type, id, ...) {
@@ -358,7 +359,7 @@ group { name: "e/comp/effects/auto/blend";
          source: "e";
          filter: "clip" "default";
          action: STATE_SET "hidden" 0.0;
-         transition: LINEAR COMP_EFFECT_DURATION USE_DURATION_FACTOR 1 CURRENT;
+         transition: CUBIC_BEZIER COMP_EFFECT_DURATION 0.4 0.0 1.0 1.0 USE_DURATION_FACTOR 1 CURRENT;
          target: "clip";
          after: "done";
       }
@@ -368,7 +369,7 @@ group { name: "e/comp/effects/auto/blend";
          source: "e";
          filter: "clip" "hidden";
          action: STATE_SET "default" 0.0;
-         transition: LINEAR COMP_EFFECT_DURATION USE_DURATION_FACTOR 1 CURRENT;
+         transition: CUBIC_BEZIER COMP_EFFECT_DURATION 0.0 0.0 0.2 1.0 USE_DURATION_FACTOR 1 CURRENT;
          target: "clip";
          after: "done";
       }
@@ -577,6 +578,7 @@ group { name: "e/comp/effects/visibility/tooltip";
 }
 
 group { name: "e/comp/effects/iconify/default";
+   /* SMOOTH-ANIM */
    alias: "e/comp/effects/iconify/ibar";
    alias: "e/comp/effects/iconify/ibox";
    alias: "e/comp/effects/iconify/tasks";
@@ -649,7 +651,7 @@ group { name: "e/comp/effects/iconify/default";
          source: "e";
          filter: "mover" "default";
          action: STATE_SET "custom" 0.0;
-         transition: SINUSOIDAL 0.18 USE_DURATION_FACTOR 1 CURRENT;
+         transition: CUBIC_BEZIER 0.32 0.4 0.0 0.2 1.0 USE_DURATION_FACTOR 1 CURRENT;
          target: "mover";
          after: "done";
       }
@@ -659,7 +661,7 @@ group { name: "e/comp/effects/iconify/default";
          source: "e";
          filter: "mover" "custom";
          action: STATE_SET "default" 0.0;
-         transition: DECELERATE 0.13 USE_DURATION_FACTOR 1 CURRENT;
+         transition: CUBIC_BEZIER 0.28 0.0 0.0 0.2 1.0 USE_DURATION_FACTOR 1 CURRENT;
          target: "mover";
          after: "done";
       }
@@ -669,7 +671,8 @@ group { name: "e/comp/effects/iconify/default";
          source: "e";
          filter: "fade" "default";
          action: STATE_SET "faded" 0.0;
-         transition: SINUSOIDAL 0.14 USE_DURATION_FACTOR 1 CURRENT;
+         in: 0.06 0.0;
+         transition: CUBIC_BEZIER 0.22 0.4 0.0 1.0 1.0 USE_DURATION_FACTOR 1 CURRENT;
          target: "fade";
       }
       program {
@@ -678,7 +681,7 @@ group { name: "e/comp/effects/iconify/default";
          source: "e";
          filter: "fade" "faded";
          action: STATE_SET "default" 0.0;
-         transition: DECELERATE 0.08 USE_DURATION_FACTOR 1 CURRENT;
+         transition: CUBIC_BEZIER 0.2 0.0 0.0 0.2 1.0 USE_DURATION_FACTOR 1 CURRENT;
          target: "fade";
       }
       program {

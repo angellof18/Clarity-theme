@@ -84,8 +84,8 @@ group { name: "elm/frame/base/default";
             image.border: 12 12 12 12;
             image.middle: NONE;
             fill.smooth: 0;
-            color_class: "/line/normal/frame";
-            color: 255 255 255 40;
+            color_class: "/fg/normal/frame/separator";
+            color: 255 255 255 255;
          }
       }
       part { name: "clip"; type: RECT;

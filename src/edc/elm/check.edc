@@ -92,7 +92,21 @@ group { name: "elm/check/base/default";
             min: ICMIN ICMIN;
          }
       }
+      part { name: "ring_clip"; type: RECT; // CHECK-RING
+         description { state: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "pressed" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 0;
+         }
+         description { state: "selected" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 0;
+         }
+      }
       part { name: "base"; // CHECK-FLAT
+         clip_to: "ring_clip";
          scale: 1;
          description { state: "default";
             image.normal: "radio_ring_set";
@@ -259,11 +273,13 @@ group { name: "elm/check/base/default";
          action:  STATE_SET "selected" 0.0;
          target: "ck_check";
          target: "ck_check_disc";
+         target: "ring_clip";
       }
       program { signal: "elm,state,check,off"; source: "elm";
          action:  STATE_SET "default" 0.0;
          target: "ck_check";
          target: "ck_check_disc";
+         target: "ring_clip";
       }
       program { name: "snd-check-on";
          action: PLAY_SAMPLE "wood-tap1" 1.0 INPUT;
@@ -279,6 +295,7 @@ group { name: "elm/check/base/default";
          action: STATE_SET "pressed" 0.0;
          target: "ck_check";
          target: "ck_check_disc";
+         target: "ring_clip";
       }
       program { name: "button_click_anim";
          script { flag_set(PRESSED); }
@@ -292,6 +309,7 @@ group { name: "elm/check/base/default";
          action: STATE_SET "default" 0.0;
          target: "ck_check";
          target: "ck_check_disc";
+         target: "ring_clip";
       }
       program { name: "button_unclick_anim";
          script { flag_unset(PRESSED); }
@@ -301,6 +319,7 @@ group { name: "elm/check/base/default";
          action: STATE_SET "pressed" 0.0;
          target: "ck_check";
          target: "ck_check_disc";
+         target: "ring_clip";
          after: "button_unpressed_anim";
       }
       program { name: "button_unpressed_anim";
@@ -308,6 +327,7 @@ group { name: "elm/check/base/default";
          action: STATE_SET "default" 0.0;
          target: "ck_check";
          target: "ck_check_disc";
+         target: "ring_clip";
       }
       program { signal: "mouse,clicked,1"; source: "event";
          action: SIGNAL_EMIT "elm,action,click" "elm";
@@ -363,7 +383,18 @@ group { name: "elm/check/base/default";
    }
 }
 
-group { name: "elm/check/base/toggle";
+group { name: "elm/check/base/toggle"; // TOGGLE-FLAT
+   images { image: "toggle_pill_ring.png" COMP; image: "toggle_pill_fill.png" COMP; } // TOGGLE-FLAT
+   images { set { name: "check_disc_set"; // TOGGLE-FLAT
+      image { image: "check_disc_14.png" COMP; size: 0 0 16 16; }
+      image { image: "check_disc_18.png" COMP; size: 17 17 20 20; }
+      image { image: "check_disc_22.png" COMP; size: 21 21 24 24; }
+      image { image: "check_disc_27.png" COMP; size: 25 25 29 29; }
+      image { image: "check_disc_32.png" COMP; size: 30 30 34 34; }
+      image { image: "check_disc_36.png" COMP; size: 35 35 40 40; }
+      image { image: "check_disc_45.png" COMP; size: 41 41 49 49; }
+      image { image: "check_disc_54.png" COMP; size: 50 50 99999 99999; }
+   } }
    script {
       public is_drag;
       public was_drag;
@@ -435,22 +466,51 @@ group { name: "elm/check/base/toggle";
             rel1.offset: -5 4;
             rel2.offset: -5 -5;
             align: 1.0 0.5;
-            min: 88 15;
-            max: 88 15;
+            min: 88 20;
+            max: 88 20;
             offscale;
          }
       }
-      rect { name: "base";
+      part { name: "base"; // TOGGLE-FLAT
          description { state: "default";
             fixed: 1 1;
-            color_class: "/bg/normal/toggle/base";
             rel.to: "tog";
+            image.normal: "toggle_pill_ring.png";
+            image.border: 10 10 10 10;
+            image.middle: NONE;
+            color_class: ":fg";
+            color: 255 255 255 170;
          }
-         desc { "pressed"; inherit;
-            color_class: "/bg/pressed/toggle/base";
+         description { state: "pressed"; inherit: "default";
+            color_class: ":selected";
+            color: 255 255 255 255;
          }
-         desc { "disabled"; inherit;
-            color_class: "/bg/disabled/toggle/base";
+         description { state: "disabled"; inherit: "default";
+            color_class: ":fg";
+            color: 255 255 255 60;
+         }
+      }
+      part { name: "fclip"; type: RECT; // TOGGLE-FLAT
+         description { state: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "disabled" 0.0;
+            color: 255 255 255 90;
+         }
+      }
+      part { name: "base_fill"; mouse_events: 0;
+         clip_to: "fclip";
+         description { state: "default" 0.0;
+            fixed: 1 1;
+            rel.to: "tog";
+            image.normal: "toggle_pill_fill.png";
+            image.border: 10 10 10 10;
+            color_class: ":selected";
+            visible: 0;
+         }
+         description { state: "on" 0.0;
+            inherit: "default" 0.0;
+            visible: 1;
          }
       }
       spacer { name: "onrect";
@@ -504,7 +564,7 @@ group { name: "elm/check/base/toggle";
             rel2.relative: 0.0 1.0;
             rel2.offset: -5 -1;
             offscale;
-            color_class: "/fg/normal/toggle/text/on";
+            color: 255 255 255 255; // TOGGLE-FLAT2
             text { font: FN; size: 10;
                min: 0 1;
                align: 0.5 0.5;
@@ -518,7 +578,7 @@ group { name: "elm/check/base/toggle";
          }
          description { state: "clicked" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/pressed/toggle/text/on";
+            color: 255 255 255 255;
          }
       }
       part { name: "tog_clip"; type: RECT;
@@ -536,23 +596,54 @@ group { name: "elm/check/base/toggle";
          description { state: "default" 0.0;
             fixed: 1 1;
             rel.to: "tog";
-            min: 15 15;
-            max: 15 99999;
+            min: 20 20;
+            max: 20 99999;
             color: 0 0 0 0; // no cc
          }
       }
-      rect { name: "base_but"; nomouse;
+      part { name: "kclip"; type: RECT; // TOGGLE-FLAT
+         description { state: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "on" 0.0;
+            color: 0 0 0 0;
+         }
+      }
+      part { name: "base_but"; mouse_events: 0; scale: 1;
+         clip_to: "kclip";
          description { state: "default" 0.0;
             rel.to: "button";
-            color_class: "/fg/normal/toggle/button";
+            rel1.offset: 3 3;
+            rel2.offset: -4 -4;
+            image.normal: "check_disc_set";
+            color_class: ":fg";
+            color: 255 255 255 150;
+            offscale;
          }
-         description { state: "clicked" 0.0;
+         description { state: "clicked" 0.0; // TOGGLE-FLAT3
             inherit: "default" 0.0;
-            color_class: "/fg/pressed/toggle/button";
+            color_class: ":selected";
+            color: 255 255 255 255;
          }
          description { state: "disabled" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/disabled/toggle/button";
+            color: 255 255 255 70;
+         }
+      }
+      part { name: "base_but_on"; mouse_events: 0; scale: 1; // TOGGLE-FLAT2
+         clip_to: "fclip";
+         description { state: "default" 0.0;
+            rel.to: "button";
+            rel1.offset: 3 3;
+            rel2.offset: -4 -4;
+            image.normal: "check_disc_set";
+            color_class: ":bg";
+            visible: 0;
+            offscale;
+         }
+         description { state: "on" 0.0;
+            inherit: "default" 0.0;
+            visible: 1;
          }
       }
       rect { name: "button_events";
@@ -644,6 +735,28 @@ group { name: "elm/check/base/toggle";
       }
    }
    programs {
+      program { signal: "elm,state,check,on"; source: "elm"; // TOGGLE-FLAT
+         action: STATE_SET "on" 0.0;
+         transition: DECELERATE 0.15;
+         target: "base_fill";
+         target: "base_but_on";
+         target: "kclip";
+      }
+      program { signal: "elm,state,check,off"; source: "elm";
+         action: STATE_SET "default" 0.0;
+         transition: DECELERATE 0.15;
+         target: "base_fill";
+         target: "base_but_on";
+         target: "kclip";
+      }
+      program { signal: "elm,state,disabled"; source: "elm";
+         action: STATE_SET "disabled" 0.0;
+         target: "fclip";
+      }
+      program { signal: "elm,state,enabled"; source: "elm";
+         action: STATE_SET "default" 0.0;
+         target: "fclip";
+      }
       program { signal: "elm,state,check,on"; source: "elm";
          script {
             new Float:drag;

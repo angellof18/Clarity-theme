@@ -1,17 +1,36 @@
 group { name: "e/widgets/radio";
-   images.image: "radio_ring.png" COMP;
-   images.image: "radio_sel.png" COMP;
+   images { set { name: "radio_ring_set"; // PNG-SETS
+      image { image: "radio_ring_14.png" COMP; size: 0 0 16 16; }
+      image { image: "radio_ring_18.png" COMP; size: 17 17 20 20; }
+      image { image: "radio_ring_22.png" COMP; size: 21 21 24 24; }
+      image { image: "radio_ring_27.png" COMP; size: 25 25 29 29; }
+      image { image: "radio_ring_32.png" COMP; size: 30 30 34 34; }
+      image { image: "radio_ring_36.png" COMP; size: 35 35 40 40; }
+      image { image: "radio_ring_45.png" COMP; size: 41 41 49 49; }
+      image { image: "radio_ring_54.png" COMP; size: 50 50 99999 99999; }
+   } }
+   images { set { name: "radio_sel_set"; // PNG-SETS
+      image { image: "radio_sel_14.png" COMP; size: 0 0 16 16; }
+      image { image: "radio_sel_18.png" COMP; size: 17 17 20 20; }
+      image { image: "radio_sel_22.png" COMP; size: 21 21 24 24; }
+      image { image: "radio_sel_27.png" COMP; size: 25 25 29 29; }
+      image { image: "radio_sel_32.png" COMP; size: 30 30 34 34; }
+      image { image: "radio_sel_36.png" COMP; size: 35 35 40 40; }
+      image { image: "radio_sel_45.png" COMP; size: 41 41 49 49; }
+      image { image: "radio_sel_54.png" COMP; size: 50 50 99999 99999; }
+   } }
    parts {
       part { name: "base"; mouse_events: 0; // RADIO-E-FLAT
          scale: 1;
          description { state: "default" 0.0;
-            color_class: "/bg/normal/radio/base";
-            min: 15 15;
-            max: 15 15;
+            color_class: ":fg";
+            color: 255 255 255 170;
+            min: 18 18;
+            max: 18 18;
             rel1.offset: 3 3;
             rel2.offset: 3 -4;
             rel2.relative: 0.0 1.0;
-            image.normal: "radio_ring.png";
+            image.normal: "radio_ring_set";
             align: 0.0 0.5;
             offscale;
             fixed: 1 1;
@@ -19,6 +38,7 @@ group { name: "e/widgets/radio";
          description { state: "hover" 0.0;
             inherit: "default" 0.0;
             color_class: ":selected";
+            color: 255 255 255 255;
          }
          description { state: "disabled" 0.0;
             inherit: "default" 0.0;
@@ -37,7 +57,7 @@ group { name: "e/widgets/radio";
          clip_to: "clip";
          description { state: "default" 0.0;
             rel.to: "base";
-            image.normal: "radio_sel.png";
+            image.normal: "radio_sel_set";
             color_class: ":selected";
             visible: 0;
          }
@@ -163,3 +183,4 @@ group { name: "e/widgets/radio_icon";
       }
    }
 }
+// RADIO-SVG

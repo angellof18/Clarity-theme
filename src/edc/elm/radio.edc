@@ -1,7 +1,34 @@
 group { name: "elm/radio/base/default";
-   images.image: "radio_ring.png" COMP;
-   images.image: "radio_dot.png" COMP;
-   images.image: "radio_sel.png" COMP;
+   images { set { name: "radio_dot_set"; // PNG-SETS
+      image { image: "radio_dot_14.png" COMP; size: 0 0 16 16; }
+      image { image: "radio_dot_18.png" COMP; size: 17 17 20 20; }
+      image { image: "radio_dot_22.png" COMP; size: 21 21 24 24; }
+      image { image: "radio_dot_27.png" COMP; size: 25 25 29 29; }
+      image { image: "radio_dot_32.png" COMP; size: 30 30 34 34; }
+      image { image: "radio_dot_36.png" COMP; size: 35 35 40 40; }
+      image { image: "radio_dot_45.png" COMP; size: 41 41 49 49; }
+      image { image: "radio_dot_54.png" COMP; size: 50 50 99999 99999; }
+   } }
+   images { set { name: "radio_ring_set"; // PNG-SETS
+      image { image: "radio_ring_14.png" COMP; size: 0 0 16 16; }
+      image { image: "radio_ring_18.png" COMP; size: 17 17 20 20; }
+      image { image: "radio_ring_22.png" COMP; size: 21 21 24 24; }
+      image { image: "radio_ring_27.png" COMP; size: 25 25 29 29; }
+      image { image: "radio_ring_32.png" COMP; size: 30 30 34 34; }
+      image { image: "radio_ring_36.png" COMP; size: 35 35 40 40; }
+      image { image: "radio_ring_45.png" COMP; size: 41 41 49 49; }
+      image { image: "radio_ring_54.png" COMP; size: 50 50 99999 99999; }
+   } }
+   images { set { name: "radio_sel_set"; // PNG-SETS
+      image { image: "radio_sel_14.png" COMP; size: 0 0 16 16; }
+      image { image: "radio_sel_18.png" COMP; size: 17 17 20 20; }
+      image { image: "radio_sel_22.png" COMP; size: 21 21 24 24; }
+      image { image: "radio_sel_27.png" COMP; size: 25 25 29 29; }
+      image { image: "radio_sel_32.png" COMP; size: 30 30 34 34; }
+      image { image: "radio_sel_36.png" COMP; size: 35 35 40 40; }
+      image { image: "radio_sel_45.png" COMP; size: 41 41 49 49; }
+      image { image: "radio_sel_54.png" COMP; size: 50 50 99999 99999; }
+   } }
 #define SELECTED 8
    script {
       BUTTONMODE_SCRIPT
@@ -98,13 +125,15 @@ group { name: "elm/radio/base/default";
          description { state: "default" 0.0;
             fixed: 1 1;
             rel.to: "base";
-            image.normal: "radio_ring.png";
-            min: 15 15;
-            max: 15 15;
-            color_class: "/bg/normal/radio/base";
+            image.normal: "radio_ring_set";
+            min: 18 18;
+            max: 18 18;
+            color_class: ":fg";
+            color: 255 255 255 170;
          }
          desc { "hover"; inherit;
             color_class: ":selected";
+            color: 255 255 255 255;
          }
          desc { "disabled"; inherit;
             color_class: "/bg/disabled/radio/base";
@@ -115,9 +144,9 @@ group { name: "elm/radio/base/default";
          description { state: "default" 0.0;
             color_class: ":selected";
             rel.to: "base";
-            image.normal: "radio_sel.png";
-            min: 15 15;
-            max: 15 15;
+            image.normal: "radio_sel_set";
+            min: 18 18;
+            max: 18 18;
             fixed: 1 1;
             visible: 0;
          }
@@ -136,9 +165,9 @@ group { name: "elm/radio/base/default";
             color_class: ":selected";
             fixed: 1 1;
             rel.to: "base";
-            image.normal: "radio_dot.png";
-            min: 15 15;
-            max: 15 15;
+            image.normal: "radio_dot_set";
+            min: 18 18;
+            max: 18 18;
             visible: 0;
          }
          description { state: "pressed" 0.0;
@@ -1253,3 +1282,4 @@ group { name: "elm/radio/base/sort_header";
       }
    }
 }
+// RADIO-SVG

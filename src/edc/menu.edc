@@ -250,54 +250,93 @@ group { name: "e/widgets/menu/default/submenu";
 }
 
 group { name: "e/widgets/menu/default/check";
+   images { set { name: "radio_ring_set"; // MENU2-FLAT
+      image { image: "radio_ring_14.png" COMP; size: 0 0 16 16; }
+      image { image: "radio_ring_18.png" COMP; size: 17 17 20 20; }
+      image { image: "radio_ring_22.png" COMP; size: 21 21 24 24; }
+      image { image: "radio_ring_27.png" COMP; size: 25 25 29 29; }
+      image { image: "radio_ring_32.png" COMP; size: 30 30 34 34; }
+      image { image: "radio_ring_36.png" COMP; size: 35 35 40 40; }
+      image { image: "radio_ring_45.png" COMP; size: 41 41 49 49; }
+      image { image: "radio_ring_54.png" COMP; size: 50 50 99999 99999; }
+   } }
+   images { set { name: "check_disc_set"; // MENU2-FLAT
+      image { image: "check_disc_14.png" COMP; size: 0 0 16 16; }
+      image { image: "check_disc_18.png" COMP; size: 17 17 20 20; }
+      image { image: "check_disc_22.png" COMP; size: 21 21 24 24; }
+      image { image: "check_disc_27.png" COMP; size: 25 25 29 29; }
+      image { image: "check_disc_32.png" COMP; size: 30 30 34 34; }
+      image { image: "check_disc_36.png" COMP; size: 35 35 40 40; }
+      image { image: "check_disc_45.png" COMP; size: 41 41 49 49; }
+      image { image: "check_disc_54.png" COMP; size: 50 50 99999 99999; }
+   } }
+   images { set { name: "check_tick_set"; // MENU2-FLAT
+      image { image: "check_tick_14.png" COMP; size: 0 0 16 16; }
+      image { image: "check_tick_18.png" COMP; size: 17 17 20 20; }
+      image { image: "check_tick_22.png" COMP; size: 21 21 24 24; }
+      image { image: "check_tick_27.png" COMP; size: 25 25 29 29; }
+      image { image: "check_tick_32.png" COMP; size: 30 30 34 34; }
+      image { image: "check_tick_36.png" COMP; size: 35 35 40 40; }
+      image { image: "check_tick_45.png" COMP; size: 41 41 49 49; }
+      image { image: "check_tick_54.png" COMP; size: 50 50 99999 99999; }
+   } }
    parts {
-      part { name: "bg"; type: RECT;
+      part { name: "bg"; // MENU2-FLAT
          scale: 1;
          description { state: "default";
+            image.normal: "radio_ring_set";
             color_class: "/bg/normal/menu/item/check/base";
-            aspect: 1.0 1.0; aspect_preference: BOTH;
-            rel1.offset: 4 0;
-            rel2.offset: -5 -1;
+            rel.to: "base";
             offscale;
          }
       }
-      part { name: "base";
-         clip_to: "selected";
+      part { name: "dclip"; type: RECT; // MENU2-FLAT
+         description { state: "default" 0.0;
+            color_class: ":selected";
+         }
+         description { state: "selected" 0.0;
+            color: 255 255 255 255; // blanco: sin color_class
+         }
+      }
+      part { name: "tclip"; type: RECT;
+         description { state: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "selected" 0.0;
+            color_class: ":selected";
+         }
+      }
+      part { name: "base_disc"; mouse_events: 0;
+         clip_to: "dclip";
          scale: 1;
          description { state: "default" 0.0;
-            image.normal: "i-check";
-            rel1.offset: 3 0;
-            rel2.offset: -4 -1;
-            min: 15 15;
-            max: 15 15;
+            image.normal: "check_disc_set";
+            rel.to: "bg";
             visible: 0;
-            offscale;
          }
          description { state: "on" 0.0;
             inherit: "default" 0.0;
             visible: 1;
          }
       }
-      part { name: "selected"; type: RECT;
+      part { name: "base";
+         clip_to: "tclip";
+         scale: 1;
          description { state: "default" 0.0;
-            rel.to: "base";
-            color_class: "/fg/normal/menu/item/check/check";
+            image.normal: "check_tick_set";
+            rel1.offset: 3 0;
+            rel2.offset: -4 -1;
+            min: 14 14;
+            max: 14 14;
+            visible: 0;
          }
-         description { state: "selected" 0.0;
+         description { state: "on" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/selected/menu/item/check/check";
+            visible: 1;
          }
       }
    }
    programs {
-      program { signal: "e,state,selected"; source: "e";
-         action: STATE_SET "selected" 0.0;
-         target: "selected";
-      }
-      program { signal: "e,state,unselected"; source: "e";
-         action: STATE_SET "default" 0.0;
-         target: "selected";
-      }
       program { signal: "e,state,on"; source: "e";
          action: STATE_SET "on" 0.0;
          target: "base";
@@ -306,14 +345,52 @@ group { name: "e/widgets/menu/default/check";
          action: STATE_SET "default" 0.0;
          target: "base";
       }
+      program { signal: "e,state,on"; source: "e"; // MENU2-FLAT
+         action: STATE_SET "on" 0.0;
+         target: "base_disc";
+      }
+      program { signal: "e,state,off"; source: "e";
+         action: STATE_SET "default" 0.0;
+         target: "base_disc";
+      }
+      program { signal: "e,state,selected"; source: "e";
+         action: STATE_SET "selected" 0.0;
+         target: "dclip";
+         target: "tclip";
+      }
+      program { signal: "e,state,unselected"; source: "e";
+         action: STATE_SET "default" 0.0;
+         target: "dclip";
+         target: "tclip";
+      }
    }
 }
 
 group { name: "e/widgets/menu/default/radio";
+   images { set { name: "radio_ring_set"; // MENU2-FLAT
+      image { image: "radio_ring_14.png" COMP; size: 0 0 16 16; }
+      image { image: "radio_ring_18.png" COMP; size: 17 17 20 20; }
+      image { image: "radio_ring_22.png" COMP; size: 21 21 24 24; }
+      image { image: "radio_ring_27.png" COMP; size: 25 25 29 29; }
+      image { image: "radio_ring_32.png" COMP; size: 30 30 34 34; }
+      image { image: "radio_ring_36.png" COMP; size: 35 35 40 40; }
+      image { image: "radio_ring_45.png" COMP; size: 41 41 49 49; }
+      image { image: "radio_ring_54.png" COMP; size: 50 50 99999 99999; }
+   } }
+   images { set { name: "radio_sel_set"; // MENU2-FLAT
+      image { image: "radio_sel_14.png" COMP; size: 0 0 16 16; }
+      image { image: "radio_sel_18.png" COMP; size: 17 17 20 20; }
+      image { image: "radio_sel_22.png" COMP; size: 21 21 24 24; }
+      image { image: "radio_sel_27.png" COMP; size: 25 25 29 29; }
+      image { image: "radio_sel_32.png" COMP; size: 30 30 34 34; }
+      image { image: "radio_sel_36.png" COMP; size: 35 35 40 40; }
+      image { image: "radio_sel_45.png" COMP; size: 41 41 49 49; }
+      image { image: "radio_sel_54.png" COMP; size: 50 50 99999 99999; }
+   } }
    parts {
-      part { name: "bg";
+      part { name: "bg"; // MENU2-FLAT
          description { state: "default" 0.0;
-            image.normal: "i-radio";
+            image.normal: "radio_ring_set";
             rel.to: "base";
             color_class: "/bg/normal/menu/item/radio/base";
             visible: 1;
@@ -327,11 +404,11 @@ group { name: "e/widgets/menu/default/radio";
          scale: 1;
          clip_to: "selected";
          description { state: "default" 0.0;
-            image.normal: "i-radio";
+            image.normal: "radio_sel_set";
             rel1.offset: 3 0;
             rel2.offset: -4 -1;
-            min: 15 15;
-            max: 15 15;
+            min: 14 14;
+            max: 14 14;
             visible: 0;
             offscale;
          }
@@ -343,7 +420,7 @@ group { name: "e/widgets/menu/default/radio";
       part { name: "selected"; type: RECT;
          description { state: "default" 0.0;
             rel.to: "base";
-            color_class: "/fg/normal/menu/item/radio/radio";
+            color_class: ":selected";
          }
          description { state: "selected" 0.0;
             inherit: "default" 0.0;

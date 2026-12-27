@@ -231,12 +231,30 @@ group { name: "e/widgets/ilist_header";
 }
 
 group { name: "e/widgets/ilist/toggle_end"; // ILIST-TOGGLE-FLAT
-   images.image: "radio_ring.png" COMP;
-   images.image: "radio_dot.png" COMP;
+   images { set { name: "radio_dot_set"; // PNG-SETS
+      image { image: "radio_dot_14.png" COMP; size: 0 0 16 16; }
+      image { image: "radio_dot_18.png" COMP; size: 17 17 20 20; }
+      image { image: "radio_dot_22.png" COMP; size: 21 21 24 24; }
+      image { image: "radio_dot_27.png" COMP; size: 25 25 29 29; }
+      image { image: "radio_dot_32.png" COMP; size: 30 30 34 34; }
+      image { image: "radio_dot_36.png" COMP; size: 35 35 40 40; }
+      image { image: "radio_dot_45.png" COMP; size: 41 41 49 49; }
+      image { image: "radio_dot_54.png" COMP; size: 50 50 99999 99999; }
+   } }
+   images { set { name: "radio_ring_set"; // PNG-SETS
+      image { image: "radio_ring_14.png" COMP; size: 0 0 16 16; }
+      image { image: "radio_ring_18.png" COMP; size: 17 17 20 20; }
+      image { image: "radio_ring_22.png" COMP; size: 21 21 24 24; }
+      image { image: "radio_ring_27.png" COMP; size: 25 25 29 29; }
+      image { image: "radio_ring_32.png" COMP; size: 30 30 34 34; }
+      image { image: "radio_ring_36.png" COMP; size: 35 35 40 40; }
+      image { image: "radio_ring_45.png" COMP; size: 41 41 49 49; }
+      image { image: "radio_ring_54.png" COMP; size: 50 50 99999 99999; }
+   } }
    parts {
       part { name: "base"; mouse_events: 0;
          description { state: "default" 0.0;
-            image.normal: "radio_ring.png";
+            image.normal: "radio_ring_set";
             aspect: 1.0 1.0; aspect_preference: BOTH;
             color_class: "/fg/normal/list/toggle";
             rel1.relative: 0.2 0.2;
@@ -250,7 +268,7 @@ group { name: "e/widgets/ilist/toggle_end"; // ILIST-TOGGLE-FLAT
       part { name: "dot"; mouse_events: 0;
          description { state: "default" 0.0;
             rel.to: "base";
-            image.normal: "radio_dot.png";
+            image.normal: "radio_dot_set";
             color: 255 255 255 0;
             color_class: ":selected";
          }
@@ -274,3 +292,4 @@ group { name: "e/widgets/ilist/toggle_end"; // ILIST-TOGGLE-FLAT
    }
 }
 
+// RADIO-SVG

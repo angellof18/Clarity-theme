@@ -30,6 +30,26 @@ group { name: "elm/slider/hidden/limit";
 }
 
 group { name: "elm/slider/horizontal/default";
+   images { set { name: "slider_disc_set"; // PNG-SETS
+      image { image: "slider_disc_12.png" COMP; size: 0 0 14 14; }
+      image { image: "slider_disc_16.png" COMP; size: 15 15 18 18; }
+      image { image: "slider_disc_20.png" COMP; size: 19 19 22 22; }
+      image { image: "slider_disc_24.png" COMP; size: 23 23 26 26; }
+      image { image: "slider_disc_28.png" COMP; size: 27 27 30 30; }
+      image { image: "slider_disc_32.png" COMP; size: 31 31 36 36; }
+      image { image: "slider_disc_40.png" COMP; size: 37 37 44 44; }
+      image { image: "slider_disc_48.png" COMP; size: 45 45 99999 99999; }
+   } }
+   images { set { name: "slider_ring_set"; // PNG-SETS
+      image { image: "slider_ring_12.png" COMP; size: 0 0 14 14; }
+      image { image: "slider_ring_16.png" COMP; size: 15 15 18 18; }
+      image { image: "slider_ring_20.png" COMP; size: 19 19 22 22; }
+      image { image: "slider_ring_24.png" COMP; size: 23 23 26 26; }
+      image { image: "slider_ring_28.png" COMP; size: 27 27 30 30; }
+      image { image: "slider_ring_32.png" COMP; size: 31 31 36 36; }
+      image { image: "slider_ring_40.png" COMP; size: 37 37 44 44; }
+      image { image: "slider_ring_48.png" COMP; size: 45 45 99999 99999; }
+   } }
    images.image: "win_rounded_tiny.png" COMP;
    alias: "elm/slider/horizontal/disabled";
    alias: "elm/slider/horizontal/media_player/position/default";
@@ -104,10 +124,12 @@ group { name: "elm/slider/horizontal/default";
             set_state(PART:"event", "default", 0.0);
             set_state(PART:"dis_clip", "default", 0.0);
             set_state(PART:"knob", "default", 0.0);
+            set_state(PART:"knob_fill", "default", 0.0);
          } else {
             set_state(PART:"event", "disabled", 0.0);
             set_state(PART:"dis_clip", "disabled", 0.0);
             set_state(PART:"knob", "disabled", 0.0);
+            set_state(PART:"knob_fill", "disabled", 0.0);
          }
       }
    }
@@ -339,19 +361,38 @@ group { name: "elm/slider/horizontal/default";
             rel2.to_x: "elm.swallow.bar";
          }
       }
-     part { name: "knob"; mouse_events: 0;
+     part { name: "knob_fill"; mouse_events: 0; // SLIDER-FLAT
          scale: 1;
          description { state: "default" 0.0;
             fixed: 1 1;
             rel.to: "elm.dragable.slider";
-            image.normal: "i-radio";
+            image.normal: "slider_disc_set";
             min: 16 16;
             max: 16 16;
-            color_class: "/fg/normal/slider/knob";
+            color_class: "/bg/normal/entry";
          }
          description { state: "clicked" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/pressed/slider/knob";
+            color_class: ":selected";
+         }
+         description { state: "disabled" 0.0;
+            inherit: "default" 0.0;
+            color_class: "/bg/normal/entry";
+         }
+      }
+     part { name: "knob"; mouse_events: 0; // SLIDER-FLAT
+         scale: 1;
+         description { state: "default" 0.0;
+            fixed: 1 1;
+            rel.to: "elm.dragable.slider";
+            image.normal: "slider_ring_set";
+            min: 16 16;
+            max: 16 16;
+            color_class: ":selected";
+         }
+         description { state: "clicked" 0.0;
+            inherit: "default" 0.0;
+            color_class: ":selected";
          }
          description { state: "disabled" 0.0;
             inherit: "default" 0.0;
@@ -388,10 +429,12 @@ group { name: "elm/slider/horizontal/default";
       program { signal: "mouse,down,1"; source: "elm.dragable.slider";
          action:  STATE_SET "clicked" 0.0;
          target: "knob";
+         target: "knob_fill";
       }
       program { signal: "mouse,up,1"; source: "elm.dragable.slider";
          action:  STATE_SET "default" 0.0;
          target: "knob";
+         target: "knob_fill";
       }
       program { signal: "elm,state,indicator,show"; source: "elm";
          action:  SIGNAL_EMIT "elm,popup,show" "elm";
@@ -641,6 +684,26 @@ group { name: "elm/slider/horizontal/indicator/default";
 }
 
 group { name: "elm/slider/vertical/default";
+   images { set { name: "slider_disc_set"; // PNG-SETS
+      image { image: "slider_disc_12.png" COMP; size: 0 0 14 14; }
+      image { image: "slider_disc_16.png" COMP; size: 15 15 18 18; }
+      image { image: "slider_disc_20.png" COMP; size: 19 19 22 22; }
+      image { image: "slider_disc_24.png" COMP; size: 23 23 26 26; }
+      image { image: "slider_disc_28.png" COMP; size: 27 27 30 30; }
+      image { image: "slider_disc_32.png" COMP; size: 31 31 36 36; }
+      image { image: "slider_disc_40.png" COMP; size: 37 37 44 44; }
+      image { image: "slider_disc_48.png" COMP; size: 45 45 99999 99999; }
+   } }
+   images { set { name: "slider_ring_set"; // PNG-SETS
+      image { image: "slider_ring_12.png" COMP; size: 0 0 14 14; }
+      image { image: "slider_ring_16.png" COMP; size: 15 15 18 18; }
+      image { image: "slider_ring_20.png" COMP; size: 19 19 22 22; }
+      image { image: "slider_ring_24.png" COMP; size: 23 23 26 26; }
+      image { image: "slider_ring_28.png" COMP; size: 27 27 30 30; }
+      image { image: "slider_ring_32.png" COMP; size: 31 31 36 36; }
+      image { image: "slider_ring_40.png" COMP; size: 37 37 44 44; }
+      image { image: "slider_ring_48.png" COMP; size: 45 45 99999 99999; }
+   } }
    images.image: "win_rounded_tiny.png" COMP;
    alias: "elm/slider/vertical/disabled";
    alias: "elm/slider/vertical/media_player/position/default";
@@ -715,10 +778,12 @@ group { name: "elm/slider/vertical/default";
             set_state(PART:"event", "default", 0.0);
             set_state(PART:"dis_clip", "default", 0.0);
             set_state(PART:"knob", "default", 0.0);
+            set_state(PART:"knob_fill", "default", 0.0);
          } else {
             set_state(PART:"event", "disabled", 0.0);
             set_state(PART:"dis_clip", "disabled", 0.0);
             set_state(PART:"knob", "disabled", 0.0);
+            set_state(PART:"knob_fill", "disabled", 0.0);
          }
       }
    }
@@ -955,19 +1020,38 @@ group { name: "elm/slider/vertical/default";
             rel2.to_y: "elm.swallow.bar";
          }
       }
-      part { name: "knob"; mouse_events: 0;
+      part { name: "knob_fill"; mouse_events: 0; // SLIDER-FLAT
          scale: 1;
          description { state: "default" 0.0;
             fixed: 1 1;
             rel.to: "elm.dragable.slider";
-            image.normal: "i-radio";
+            image.normal: "slider_disc_set";
             min: 16 16;
             max: 16 16;
-            color_class: "/fg/normal/slider/knob";
+            color_class: "/bg/normal/entry";
          }
          description { state: "clicked" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/pressed/slider/knob";
+            color_class: ":selected";
+         }
+         description { state: "disabled" 0.0;
+            inherit: "default" 0.0;
+            color_class: "/bg/normal/entry";
+         }
+      }
+      part { name: "knob"; mouse_events: 0; // SLIDER-FLAT
+         scale: 1;
+         description { state: "default" 0.0;
+            fixed: 1 1;
+            rel.to: "elm.dragable.slider";
+            image.normal: "slider_ring_set";
+            min: 16 16;
+            max: 16 16;
+            color_class: ":selected";
+         }
+         description { state: "clicked" 0.0;
+            inherit: "default" 0.0;
+            color_class: ":selected";
          }
          description { state: "disabled" 0.0;
             inherit: "default" 0.0;
@@ -1004,10 +1088,12 @@ group { name: "elm/slider/vertical/default";
       program { signal: "mouse,down,1"; source: "elm.dragable.slider";
          action:  STATE_SET "clicked" 0.0;
          target: "knob";
+         target: "knob_fill";
       }
       program { signal: "mouse,up,1"; source: "elm.dragable.slider";
          action:  STATE_SET "default" 0.0;
          target: "knob";
+         target: "knob_fill";
       }
       program { signal: "elm,state,indicator,show"; source: "elm";
          action:  SIGNAL_EMIT "elm,popup,show" "elm";
@@ -1259,6 +1345,26 @@ group { name: "elm/slider/vertical/indicator/default";
 //Range
 
 group { name: "elm/slider/range/horizontal/default";
+   images { set { name: "slider_disc_set"; // PNG-SETS
+      image { image: "slider_disc_12.png" COMP; size: 0 0 14 14; }
+      image { image: "slider_disc_16.png" COMP; size: 15 15 18 18; }
+      image { image: "slider_disc_20.png" COMP; size: 19 19 22 22; }
+      image { image: "slider_disc_24.png" COMP; size: 23 23 26 26; }
+      image { image: "slider_disc_28.png" COMP; size: 27 27 30 30; }
+      image { image: "slider_disc_32.png" COMP; size: 31 31 36 36; }
+      image { image: "slider_disc_40.png" COMP; size: 37 37 44 44; }
+      image { image: "slider_disc_48.png" COMP; size: 45 45 99999 99999; }
+   } }
+   images { set { name: "slider_ring_set"; // PNG-SETS
+      image { image: "slider_ring_12.png" COMP; size: 0 0 14 14; }
+      image { image: "slider_ring_16.png" COMP; size: 15 15 18 18; }
+      image { image: "slider_ring_20.png" COMP; size: 19 19 22 22; }
+      image { image: "slider_ring_24.png" COMP; size: 23 23 26 26; }
+      image { image: "slider_ring_28.png" COMP; size: 27 27 30 30; }
+      image { image: "slider_ring_32.png" COMP; size: 31 31 36 36; }
+      image { image: "slider_ring_40.png" COMP; size: 37 37 44 44; }
+      image { image: "slider_ring_48.png" COMP; size: 45 45 99999 99999; }
+   } }
    images.image: "win_rounded_tiny.png" COMP;
    alias: "elm/range/horizontal/disabled";
 #define ICON    1
@@ -1363,12 +1469,16 @@ group { name: "elm/slider/range/horizontal/default";
             set_state(PART:"event", "default", 0.0);
             set_state(PART:"dis_clip", "default", 0.0);
             set_state(PART:"knob", "default", 0.0);
+            set_state(PART:"knob_fill", "default", 0.0);
             set_state(PART:"knob2", "default", 0.0);
+            set_state(PART:"knob2_fill", "default", 0.0);
          } else {
             set_state(PART:"event", "disabled", 0.0);
             set_state(PART:"dis_clip", "disabled", 0.0);
             set_state(PART:"knob", "disabled", 0.0);
+            set_state(PART:"knob_fill", "disabled", 0.0);
             set_state(PART:"knob2", "disabled", 0.0);
+            set_state(PART:"knob2_fill", "disabled", 0.0);
          }
       }
    }
@@ -1628,19 +1738,38 @@ group { name: "elm/slider/range/horizontal/default";
             rel2.to_x: "elm.swallow.bar";
          }
       }
-      part { name: "knob"; mouse_events: 0;
+      part { name: "knob_fill"; mouse_events: 0; // SLIDER-RANGE-FLAT
          scale: 1;
          description { state: "default" 0.0;
             fixed: 1 1;
             rel.to: "elm.dragable.slider";
-            image.normal: "i-radio";
+            image.normal: "slider_disc_set";
             min: 16 16;
             max: 16 16;
-            color_class: "/fg/normal/slider/knob";
+            color_class: "/bg/normal/entry";
          }
          description { state: "clicked" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/pressed/slider/knob";
+            color_class: ":selected";
+         }
+         description { state: "disabled" 0.0;
+            inherit: "default" 0.0;
+            color_class: "/bg/normal/entry";
+         }
+      }
+      part { name: "knob"; mouse_events: 0; // SLIDER-RANGE-FLAT
+         scale: 1;
+         description { state: "default" 0.0;
+            fixed: 1 1;
+            rel.to: "elm.dragable.slider";
+            image.normal: "slider_ring_set";
+            min: 16 16;
+            max: 16 16;
+            color_class: ":selected";
+         }
+         description { state: "clicked" 0.0;
+            inherit: "default" 0.0;
+            color_class: ":selected";
          }
          description { state: "disabled" 0.0;
             inherit: "default" 0.0;
@@ -1691,21 +1820,42 @@ group { name: "elm/slider/range/horizontal/default";
             rel2.to_x: "elm.swallow.bar";
          }
       }
-      part { name: "knob2"; mouse_events: 0;
+      part { name: "knob2_fill"; mouse_events: 0; // SLIDER-RANGE-FLAT
          clip_to: "enable2";
          scale: 1;
          description { state: "default" 0.0;
             fixed: 1 1;
             rel1.to: "elm.dragable2.slider";
             rel2.to: "elm.dragable2.slider";
-            image.normal: "i-radio";
+            image.normal: "slider_disc_set";
             min: 16 16;
             max: 16 16;
-            color_class: "/fg/normal/slider/knob";
+            color_class: "/bg/normal/entry";
          }
          description { state: "clicked" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/pressed/slider/knob";
+            color_class: ":selected";
+         }
+         description { state: "disabled" 0.0;
+            inherit: "default" 0.0;
+            color_class: "/bg/normal/entry";
+         }
+      }
+      part { name: "knob2"; mouse_events: 0; // SLIDER-RANGE-FLAT
+         clip_to: "enable2";
+         scale: 1;
+         description { state: "default" 0.0;
+            fixed: 1 1;
+            rel1.to: "elm.dragable2.slider";
+            rel2.to: "elm.dragable2.slider";
+            image.normal: "slider_ring_set";
+            min: 16 16;
+            max: 16 16;
+            color_class: ":selected";
+         }
+         description { state: "clicked" 0.0;
+            inherit: "default" 0.0;
+            color_class: ":selected";
          }
          description { state: "disabled" 0.0;
             inherit: "default" 0.0;
@@ -1781,18 +1931,22 @@ group { name: "elm/slider/range/horizontal/default";
       program { signal: "mouse,down,1"; source: "elm.dragable.slider";
          action:  STATE_SET "clicked" 0.0;
          target: "knob";
+         target: "knob_fill";
       }
       program { signal: "mouse,up,1"; source: "elm.dragable.slider";
          action:  STATE_SET "default" 0.0;
          target: "knob";
+         target: "knob_fill";
       }
       program { signal: "mouse,down,1"; source: "elm.dragable2.slider";
          action:  STATE_SET "clicked" 0.0;
          target: "knob2";
+         target: "knob2_fill";
       }
       program { signal: "mouse,up,1"; source: "elm.dragable2.slider";
          action:  STATE_SET "default" 0.0;
          target: "knob2";
+         target: "knob2_fill";
       }
       program { signal: "elm,state,indicator,show"; source: "elm";
          action:  SIGNAL_EMIT "elm,popup,show" "elm";
@@ -1944,6 +2098,26 @@ group { name: "elm/slider/range/horizontal/default";
 }
 
 group { name: "elm/slider/range/vertical/default";
+   images { set { name: "slider_disc_set"; // PNG-SETS
+      image { image: "slider_disc_12.png" COMP; size: 0 0 14 14; }
+      image { image: "slider_disc_16.png" COMP; size: 15 15 18 18; }
+      image { image: "slider_disc_20.png" COMP; size: 19 19 22 22; }
+      image { image: "slider_disc_24.png" COMP; size: 23 23 26 26; }
+      image { image: "slider_disc_28.png" COMP; size: 27 27 30 30; }
+      image { image: "slider_disc_32.png" COMP; size: 31 31 36 36; }
+      image { image: "slider_disc_40.png" COMP; size: 37 37 44 44; }
+      image { image: "slider_disc_48.png" COMP; size: 45 45 99999 99999; }
+   } }
+   images { set { name: "slider_ring_set"; // PNG-SETS
+      image { image: "slider_ring_12.png" COMP; size: 0 0 14 14; }
+      image { image: "slider_ring_16.png" COMP; size: 15 15 18 18; }
+      image { image: "slider_ring_20.png" COMP; size: 19 19 22 22; }
+      image { image: "slider_ring_24.png" COMP; size: 23 23 26 26; }
+      image { image: "slider_ring_28.png" COMP; size: 27 27 30 30; }
+      image { image: "slider_ring_32.png" COMP; size: 31 31 36 36; }
+      image { image: "slider_ring_40.png" COMP; size: 37 37 44 44; }
+      image { image: "slider_ring_48.png" COMP; size: 45 45 99999 99999; }
+   } }
    images.image: "win_rounded_tiny.png" COMP;
    alias: "elm/range/vertical/disabled";
 #define ICON    1
@@ -2048,12 +2222,16 @@ group { name: "elm/slider/range/vertical/default";
             set_state(PART:"event", "default", 0.0);
             set_state(PART:"dis_clip", "default", 0.0);
             set_state(PART:"knob", "default", 0.0);
+            set_state(PART:"knob_fill", "default", 0.0);
             set_state(PART:"knob2", "default", 0.0);
+            set_state(PART:"knob2_fill", "default", 0.0);
          } else {
             set_state(PART:"event", "disabled", 0.0);
             set_state(PART:"dis_clip", "disabled", 0.0);
             set_state(PART:"knob", "disabled", 0.0);
+            set_state(PART:"knob_fill", "disabled", 0.0);
             set_state(PART:"knob2", "disabled", 0.0);
+            set_state(PART:"knob2_fill", "disabled", 0.0);
          }
       }
    }
@@ -2318,19 +2496,38 @@ group { name: "elm/slider/range/vertical/default";
             rel2.to_y: "elm.swallow.bar";
          }
       }
-      part { name: "knob"; mouse_events: 0;
+      part { name: "knob_fill"; mouse_events: 0; // SLIDER-RANGE-FLAT
          scale: 1;
          description { state: "default" 0.0;
             fixed: 1 1;
             rel.to: "elm.dragable.slider";
-            image.normal: "i-radio";
+            image.normal: "slider_disc_set";
             min: 16 16;
             max: 16 16;
-            color_class: "/fg/normal/slider/knob";
+            color_class: "/bg/normal/entry";
          }
          description { state: "clicked" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/pressed/slider/knob";
+            color_class: ":selected";
+         }
+         description { state: "disabled" 0.0;
+            inherit: "default" 0.0;
+            color_class: "/bg/normal/entry";
+         }
+      }
+      part { name: "knob"; mouse_events: 0; // SLIDER-RANGE-FLAT
+         scale: 1;
+         description { state: "default" 0.0;
+            fixed: 1 1;
+            rel.to: "elm.dragable.slider";
+            image.normal: "slider_ring_set";
+            min: 16 16;
+            max: 16 16;
+            color_class: ":selected";
+         }
+         description { state: "clicked" 0.0;
+            inherit: "default" 0.0;
+            color_class: ":selected";
          }
          description { state: "disabled" 0.0;
             inherit: "default" 0.0;
@@ -2381,20 +2578,40 @@ group { name: "elm/slider/range/vertical/default";
             rel2.to_y: "elm.swallow.bar";
          }
       }
-      part { name: "knob2"; mouse_events: 0;
+      part { name: "knob2_fill"; mouse_events: 0; // SLIDER-RANGE-FLAT
          clip_to: "enable2";
          scale: 1;
          description { state: "default" 0.0;
             fixed: 1 1;
             rel.to: "elm.dragable2.slider";
-            image.normal: "i-radio";
+            image.normal: "slider_disc_set";
             min: 16 16;
             max: 16 16;
-            color_class: "/fg/normal/slider/knob";
+            color_class: "/bg/normal/entry";
          }
          description { state: "clicked" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/pressed/slider/knob";
+            color_class: ":selected";
+         }
+         description { state: "disabled" 0.0;
+            inherit: "default" 0.0;
+            color_class: "/bg/normal/entry";
+         }
+      }
+      part { name: "knob2"; mouse_events: 0; // SLIDER-RANGE-FLAT
+         clip_to: "enable2";
+         scale: 1;
+         description { state: "default" 0.0;
+            fixed: 1 1;
+            rel.to: "elm.dragable2.slider";
+            image.normal: "slider_ring_set";
+            min: 16 16;
+            max: 16 16;
+            color_class: ":selected";
+         }
+         description { state: "clicked" 0.0;
+            inherit: "default" 0.0;
+            color_class: ":selected";
          }
          description { state: "disabled" 0.0;
             inherit: "default" 0.0;
@@ -2470,18 +2687,22 @@ group { name: "elm/slider/range/vertical/default";
       program { signal: "mouse,down,1"; source: "elm.dragable.slider";
          action:  STATE_SET "clicked" 0.0;
          target: "knob";
+         target: "knob_fill";
       }
       program { signal: "mouse,up,1"; source: "elm.dragable.slider";
          action:  STATE_SET "default" 0.0;
          target: "knob";
+         target: "knob_fill";
       }
       program { signal: "mouse,down,1"; source: "elm.dragable2.slider";
          action:  STATE_SET "clicked" 0.0;
          target: "knob2";
+         target: "knob2_fill";
       }
       program { signal: "mouse,up,1"; source: "elm.dragable2.slider";
          action:  STATE_SET "default" 0.0;
          target: "knob2";
+         target: "knob2_fill";
       }
       program { signal: "elm,state,indicator,show"; source: "elm";
          action:  SIGNAL_EMIT "elm,popup,show" "elm";

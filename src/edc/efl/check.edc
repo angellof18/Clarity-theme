@@ -32,6 +32,36 @@ Group: efl/check (@since 1.23)
 #define BACKGROUND  16
 
 group { name: "efl/check";
+   images { set { name: "check_disc_set"; // PNG-SETS
+      image { image: "check_disc_14.png" COMP; size: 0 0 16 16; }
+      image { image: "check_disc_18.png" COMP; size: 17 17 20 20; }
+      image { image: "check_disc_22.png" COMP; size: 21 21 24 24; }
+      image { image: "check_disc_27.png" COMP; size: 25 25 29 29; }
+      image { image: "check_disc_32.png" COMP; size: 30 30 34 34; }
+      image { image: "check_disc_36.png" COMP; size: 35 35 40 40; }
+      image { image: "check_disc_45.png" COMP; size: 41 41 49 49; }
+      image { image: "check_disc_54.png" COMP; size: 50 50 99999 99999; }
+   } }
+   images { set { name: "check_tick_set"; // PNG-SETS
+      image { image: "check_tick_14.png" COMP; size: 0 0 16 16; }
+      image { image: "check_tick_18.png" COMP; size: 17 17 20 20; }
+      image { image: "check_tick_22.png" COMP; size: 21 21 24 24; }
+      image { image: "check_tick_27.png" COMP; size: 25 25 29 29; }
+      image { image: "check_tick_32.png" COMP; size: 30 30 34 34; }
+      image { image: "check_tick_36.png" COMP; size: 35 35 40 40; }
+      image { image: "check_tick_45.png" COMP; size: 41 41 49 49; }
+      image { image: "check_tick_54.png" COMP; size: 50 50 99999 99999; }
+   } }
+   images { set { name: "radio_ring_set"; // PNG-SETS
+      image { image: "radio_ring_14.png" COMP; size: 0 0 16 16; }
+      image { image: "radio_ring_18.png" COMP; size: 17 17 20 20; }
+      image { image: "radio_ring_22.png" COMP; size: 21 21 24 24; }
+      image { image: "radio_ring_27.png" COMP; size: 25 25 29 29; }
+      image { image: "radio_ring_32.png" COMP; size: 30 30 34 34; }
+      image { image: "radio_ring_36.png" COMP; size: 35 35 40 40; }
+      image { image: "radio_ring_45.png" COMP; size: 41 41 49 49; }
+      image { image: "radio_ring_54.png" COMP; size: 50 50 99999 99999; }
+   } }
    data.item: "version" "123";
    images.image: "win_rounded_check.png" COMP;
    script {
@@ -100,52 +130,77 @@ group { name: "efl/check";
             min: ICMIN ICMIN;
          }
       }
-      part { name: "base";
+      part { name: "base"; // CHECK-FLAT
          scale: 1;
          description { state: "default";
             fixed: 1 0;
-            image.normal: "win_rounded_check.png";
-            image.border: 3 3 3 3;
-            image.middle: SOLID;
-            fill.smooth: 0;
-            color_class: "/bg/normal/check/base";
+            image.normal: "radio_ring_set";
+            color_class: ":fg";
+            color: 255 255 255 170;
             align: 0.0 0.5;
-            min: 13 13;
-            max: 13 13;
+            min: 18 18;
+            max: 18 18;
             rel1.offset: 4 4;
             rel2.relative: 0.0 1.0;
             rel2.offset: 4 -5;
             aspect: 1.0 1.0; aspect_preference: VERTICAL;
             offscale;
          }
+         description { state: "hover" 0.0;
+            inherit: "default" 0.0;
+            color_class: ":selected";
+            color: 255 255 255 255;
+         }
          desc { "pressed"; inherit;
-            color_class: "/bg/pressed/check/base";
+            color_class: ":selected";
          }
          desc { "disabled"; inherit;
             color_class: "/bg/disabled/check/base";
          }
       }
-      part { name: "ck_check";
+      part { name: "ck_check_disc"; // CHECK-FLAT
          clip_to: "ck_selected";
          scale: 1;
          description { state: "default" 0.0;
             fixed: 0 0;
             rel.to: "base";
-            image.normal: "i-check";
-            min: 15 15;
-            max: 15 15;
+            image.normal: "check_disc_set";
+            min: 18 18;
+            max: 18 18;
             visible: 0;
-            color_class: "/fg/normal/check/check";
+            color_class: ":selected";
             fixed: 1 1;
          }
          description { state: "pressed" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/pressed/check/check";
+            color_class: ":selected";
             visible: 1;
          }
          description { state: "selected" 0.0;
             inherit: "default" 0.0;
-            color_class: "/fg/selected/check/check";
+            color_class: ":selected";
+            visible: 1;
+         }
+      }
+      part { name: "ck_check"; // CHECK-FLAT
+         clip_to: "ck_selected";
+         scale: 1;
+         description { state: "default" 0.0;
+            fixed: 0 0;
+            rel.to: "base";
+            image.normal: "check_tick_set";
+            min: 18 18;
+            max: 18 18;
+            visible: 0;
+            color: 255 255 255 255;
+            fixed: 1 1;
+         }
+         description { state: "pressed" 0.0;
+            inherit: "default" 0.0;
+            visible: 1;
+         }
+         description { state: "selected" 0.0;
+            inherit: "default" 0.0;
             visible: 1;
          }
       }
@@ -242,10 +297,12 @@ group { name: "efl/check";
       program { signal: "efl,state,selected"; source: "efl";
          action:  STATE_SET "selected" 0.0;
          target: "ck_check";
+         target: "ck_check_disc";
       }
       program { signal: "efl,state,unselected"; source: "efl";
          action:  STATE_SET "default" 0.0;
          target: "ck_check";
+         target: "ck_check_disc";
       }
       program { name: "snd-check-on";
          action: PLAY_SAMPLE "wood-tap1" 1.0 INPUT;
@@ -259,6 +316,7 @@ group { name: "efl/check";
       program { signal: "mouse,down,1"; source: "event";
          action: STATE_SET "pressed" 0.0;
          target: "ck_check";
+         target: "ck_check_disc";
       }
       program { name: "button_click_anim";
          script { flag_set(PRESSED); }
@@ -266,6 +324,7 @@ group { name: "efl/check";
       program { signal: "mouse,up,1"; source: "event";
          action: STATE_SET "default" 0.0;
          target: "ck_check";
+         target: "ck_check_disc";
       }
       program { signal: "mouse,up,1"; source: "event";
          script { flag_unset(PRESSED); }
@@ -295,6 +354,14 @@ group { name: "efl/check";
       program { signal: "efl,state,enabled"; source: "efl";
          action:  STATE_SET "default" 0.0;
          target: "ck_selected";
+      }
+      program { signal: "mouse,in"; source: "event"; // CHECK-FLAT
+         action: STATE_SET "hover" 0.0; transition: LINEAR 0.1;
+         target: "base";
+      }
+      program { signal: "mouse,out"; source: "event";
+         action: STATE_SET "default" 0.0; transition: LINEAR 0.1;
+         target: "base";
       }
    }
 }

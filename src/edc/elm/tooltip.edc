@@ -1,4 +1,4 @@
-group { name: "elm/label/base/tooltip/default";
+group { name: "elm/label/base/tooltip/default"; // TOOLTIP-MODERN
    alias: "elm/label/base/tooltip"; //XXX: Remove it in EFL 2.0
    alias: "elm/label/base/tooltip/transparent";
    styles {
@@ -24,7 +24,7 @@ group { name: "elm/label/base/tooltip/default";
    }
 }
 
-group { name: "elm/tooltip/base/default";
+group { name: "elm/tooltip/base/default"; // TOOLTIP-MODERN
    min: 30 30;
    data.item: "pad_x" "10";
    data.item: "pad_y" "10";
@@ -44,6 +44,7 @@ group { name: "elm/tooltip/base/default";
    images.image: "tooltip-edge-bottom-tip.png" COMP;
    images.image: "tooltip-edge-top-tip.png" COMP;
    images.image: "win_rounded_small.png" COMP;
+   images.image: "tooltip_round.png" COMP; // TOOLTIP-MODERN
    images.image: "win_shadow_rounded.png" COMP;
    script {
       hide_corners() {
@@ -59,35 +60,35 @@ group { name: "elm/tooltip/base/default";
          set_state(PART:"clipper-edge-bottom", "default", 0.0);
       }
       show_corner_top_left() {
-         set_state(PART:"corner-top-left", "visible", 0.0);
+         set_state(PART:"corner-top-left", "default", 0.0);
          set_state(PART:"corner-top-right", "default", 0.0);
          set_state(PART:"corner-bottom-left", "default", 0.0);
          set_state(PART:"corner-bottom-right", "default", 0.0);
          hide_edges();
       }
       show_corner_top_right() {
-         set_state(PART:"corner-top-right", "visible", 0.0);
+         set_state(PART:"corner-top-right", "default", 0.0);
          set_state(PART:"corner-top-left", "default", 0.0);
          set_state(PART:"corner-bottom-left", "default", 0.0);
          set_state(PART:"corner-bottom-right", "default", 0.0);
          hide_edges();
       }
       show_corner_bottom_left() {
-         set_state(PART:"corner-bottom-left", "visible", 0.0);
+         set_state(PART:"corner-bottom-left", "default", 0.0);
          set_state(PART:"corner-bottom-right", "default", 0.0);
          set_state(PART:"corner-top-left", "default", 0.0);
          set_state(PART:"corner-top-right", "default", 0.0);
          hide_edges();
       }
       show_corner_bottom_right() {
-         set_state(PART:"corner-bottom-right", "visible", 0.0);
+         set_state(PART:"corner-bottom-right", "default", 0.0);
          set_state(PART:"corner-bottom-left", "default", 0.0);
          set_state(PART:"corner-top-left", "default", 0.0);
          set_state(PART:"corner-top-right", "default", 0.0);
          hide_edges();
       }
       show_edge_left(Float:val) {
-         set_state(PART:"clipper-edge-left", "visible", 0.0);
+         set_state(PART:"clipper-edge-left", "default", 0.0);
          set_drag(PART:"edge-drag-left", 0.0, val);
          set_state(PART:"clipper-edge-right", "default", 0.0);
          set_state(PART:"clipper-edge-top", "default", 0.0);
@@ -95,7 +96,7 @@ group { name: "elm/tooltip/base/default";
          hide_corners();
       }
       show_edge_right(Float:val) {
-         set_state(PART:"clipper-edge-right", "visible", 0.0);
+         set_state(PART:"clipper-edge-right", "default", 0.0);
          set_drag(PART:"edge-drag-right", 0.0, val);
          set_state(PART:"clipper-edge-left", "default", 0.0);
          set_state(PART:"clipper-edge-top", "default", 0.0);
@@ -103,7 +104,7 @@ group { name: "elm/tooltip/base/default";
          hide_corners();
       }
       show_edge_top(Float:val) {
-         set_state(PART:"clipper-edge-top", "visible", 0.0);
+         set_state(PART:"clipper-edge-top", "default", 0.0);
          set_drag(PART:"edge-drag-top", val, 0.0);
          set_state(PART:"clipper-edge-bottom", "default", 0.0);
          set_state(PART:"clipper-edge-left", "default", 0.0);
@@ -111,7 +112,7 @@ group { name: "elm/tooltip/base/default";
          hide_corners();
       }
       show_edge_bottom(Float:val) {
-         set_state(PART:"clipper-edge-bottom", "visible", 0.0);
+         set_state(PART:"clipper-edge-bottom", "default", 0.0);
          set_drag(PART:"edge-drag-bottom", val, 0.0);
          set_state(PART:"clipper-edge-top", "default", 0.0);
          set_state(PART:"clipper-edge-left", "default", 0.0);
@@ -178,13 +179,13 @@ group { name: "elm/tooltip/base/default";
          scale: 1;
          clip_to: "clipper";
          description { state: "default" 0.0;
-            image.normal: "win_rounded_small.png";
-            image.border: 5 5 5 5;
+            image.normal: "tooltip_round.png";
+            image.border: 10 10 10 10;
             image.middle: SOLID;
             fill.smooth: 0;
             rel.to: "elm.swallow.content";
-            rel1.offset: -10 -10;
-            rel2.offset: 9 9;
+            rel1.offset: -12 -8;
+            rel2.offset: 11 7;
             color_class: "/dim/normal/tooltip";
             offscale;
          }
@@ -384,13 +385,13 @@ group { name: "elm/tooltip/base/default";
          }
          program { name: "show1";
             action: STATE_SET "visible" 0.0;
-            transition: LINEAR 0.15;
+            transition: DECELERATE 0.18;
             target: "clipper";
          }
          program { name: "show2";
             in: 0.1 0.0;
             action: STATE_SET "visible" 0.0;
-            transition: LINEAR 0.15;
+            transition: DECELERATE 0.18;
             target: "clipper_content";
          }
          program { name: "hide0";

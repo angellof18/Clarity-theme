@@ -31,7 +31,21 @@ group { name: "e/widgets/check";
    } }
    images.image: "win_rounded_check.png" COMP;
    parts {
+      part { name: "ring_clip"; type: RECT; // CHECK-RING
+         description { state: "default" 0.0;
+            color: 255 255 255 255;
+         }
+         description { state: "pressed" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 0;
+         }
+         description { state: "selected" 0.0;
+            inherit: "default" 0.0;
+            color: 255 255 255 0;
+         }
+      }
       part { name: "base"; // CHECK-FLAT
+         clip_to: "ring_clip";
          scale: 1;
          description { state: "default" 0.0;
             image.normal: "radio_ring_set";
@@ -151,11 +165,13 @@ group { name: "e/widgets/check";
          action: STATE_SET "selected" 0.0;
          target: "indicator";
          target: "indicator_disc";
+         target: "ring_clip";
       }
       program { signal: "e,state,unchecked"; source: "e";
          action: STATE_SET "default" 0.0;
          target: "indicator";
          target: "indicator_disc";
+         target: "ring_clip";
       }
       program { signal: "mouse,down,1"; source: "event";
          action: STATE_SET "pressed" 0.0;

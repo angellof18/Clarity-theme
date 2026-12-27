@@ -1,23 +1,23 @@
-group { name: "e/widgets/radio";
-   images { set { name: "radio_ring_set"; // PNG-SETS
-      image { image: "radio_ring_14.png" COMP; size: 0 0 16 16; }
-      image { image: "radio_ring_18.png" COMP; size: 17 17 20 20; }
-      image { image: "radio_ring_22.png" COMP; size: 21 21 24 24; }
-      image { image: "radio_ring_27.png" COMP; size: 25 25 29 29; }
-      image { image: "radio_ring_32.png" COMP; size: 30 30 34 34; }
-      image { image: "radio_ring_36.png" COMP; size: 35 35 40 40; }
-      image { image: "radio_ring_45.png" COMP; size: 41 41 49 49; }
-      image { image: "radio_ring_54.png" COMP; size: 50 50 99999 99999; }
+group { name: "e/widgets/radio"; // RADIO16 // GAP2
+   images { set { name: "radio16_ring_set"; // RADIO16
+      image { image: "radio16_ring_12.png" COMP; size: 0 0 14 14; }
+      image { image: "radio16_ring_16.png" COMP; size: 15 15 18 18; }
+      image { image: "radio16_ring_20.png" COMP; size: 19 19 22 22; }
+      image { image: "radio16_ring_24.png" COMP; size: 23 23 26 26; }
+      image { image: "radio16_ring_28.png" COMP; size: 27 27 30 30; }
+      image { image: "radio16_ring_32.png" COMP; size: 31 31 36 36; }
+      image { image: "radio16_ring_40.png" COMP; size: 37 37 44 44; }
+      image { image: "radio16_ring_48.png" COMP; size: 45 45 99999 99999; }
    } }
-   images { set { name: "radio_sel_set"; // PNG-SETS
-      image { image: "radio_sel_14.png" COMP; size: 0 0 16 16; }
-      image { image: "radio_sel_18.png" COMP; size: 17 17 20 20; }
-      image { image: "radio_sel_22.png" COMP; size: 21 21 24 24; }
-      image { image: "radio_sel_27.png" COMP; size: 25 25 29 29; }
-      image { image: "radio_sel_32.png" COMP; size: 30 30 34 34; }
-      image { image: "radio_sel_36.png" COMP; size: 35 35 40 40; }
-      image { image: "radio_sel_45.png" COMP; size: 41 41 49 49; }
-      image { image: "radio_sel_54.png" COMP; size: 50 50 99999 99999; }
+   images { set { name: "radio16_sel_set"; // RADIO16
+      image { image: "radio16_sel_12.png" COMP; size: 0 0 14 14; }
+      image { image: "radio16_sel_16.png" COMP; size: 15 15 18 18; }
+      image { image: "radio16_sel_20.png" COMP; size: 19 19 22 22; }
+      image { image: "radio16_sel_24.png" COMP; size: 23 23 26 26; }
+      image { image: "radio16_sel_28.png" COMP; size: 27 27 30 30; }
+      image { image: "radio16_sel_32.png" COMP; size: 31 31 36 36; }
+      image { image: "radio16_sel_40.png" COMP; size: 37 37 44 44; }
+      image { image: "radio16_sel_48.png" COMP; size: 45 45 99999 99999; }
    } }
    parts {
       part { name: "base"; mouse_events: 0; // RADIO-E-FLAT
@@ -25,12 +25,12 @@ group { name: "e/widgets/radio";
          description { state: "default" 0.0;
             color_class: ":fg";
             color: 255 255 255 170;
-            min: 18 18;
-            max: 18 18;
+            min: 16 16;
+            max: 16 16;
             rel1.offset: 3 3;
             rel2.offset: 3 -4;
             rel2.relative: 0.0 1.0;
-            image.normal: "radio_ring_set";
+            image.normal: "radio16_ring_set";
             align: 0.0 0.5;
             offscale;
             fixed: 1 1;
@@ -57,7 +57,7 @@ group { name: "e/widgets/radio";
          clip_to: "clip";
          description { state: "default" 0.0;
             rel.to: "base";
-            image.normal: "radio_sel_set";
+            image.normal: "radio16_sel_set";
             color_class: ":selected";
             visible: 0;
          }
@@ -73,7 +73,7 @@ group { name: "e/widgets/radio";
       part { name: "e.text.label"; type: TEXT;
          scale: 1;
          description { state: "default" 0.0;
-            rel1.offset: 4 4;
+            rel1.offset: 8 4;
             rel1.to_x: "base";
             rel1.relative: 1.0 0.0;
             rel2.offset: -5 -5;

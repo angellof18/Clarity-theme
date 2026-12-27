@@ -1,33 +1,33 @@
-group { name: "e/widgets/check";
-   images { set { name: "check_disc_set"; // PNG-SETS
-      image { image: "check_disc_14.png" COMP; size: 0 0 16 16; }
-      image { image: "check_disc_18.png" COMP; size: 17 17 20 20; }
-      image { image: "check_disc_22.png" COMP; size: 21 21 24 24; }
-      image { image: "check_disc_27.png" COMP; size: 25 25 29 29; }
-      image { image: "check_disc_32.png" COMP; size: 30 30 34 34; }
-      image { image: "check_disc_36.png" COMP; size: 35 35 40 40; }
-      image { image: "check_disc_45.png" COMP; size: 41 41 49 49; }
-      image { image: "check_disc_54.png" COMP; size: 50 50 99999 99999; }
+group { name: "e/widgets/check"; // CHECK16 // GAP2
+   images { set { name: "check16_disc_set"; // CHECK16
+      image { image: "check16_disc_12.png" COMP; size: 0 0 14 14; }
+      image { image: "check16_disc_16.png" COMP; size: 15 15 18 18; }
+      image { image: "check16_disc_20.png" COMP; size: 19 19 22 22; }
+      image { image: "check16_disc_24.png" COMP; size: 23 23 26 26; }
+      image { image: "check16_disc_28.png" COMP; size: 27 27 30 30; }
+      image { image: "check16_disc_32.png" COMP; size: 31 31 36 36; }
+      image { image: "check16_disc_40.png" COMP; size: 37 37 44 44; }
+      image { image: "check16_disc_48.png" COMP; size: 45 45 99999 99999; }
    } }
-   images { set { name: "check_tick_set"; // PNG-SETS
-      image { image: "check_tick_14.png" COMP; size: 0 0 16 16; }
-      image { image: "check_tick_18.png" COMP; size: 17 17 20 20; }
-      image { image: "check_tick_22.png" COMP; size: 21 21 24 24; }
-      image { image: "check_tick_27.png" COMP; size: 25 25 29 29; }
-      image { image: "check_tick_32.png" COMP; size: 30 30 34 34; }
-      image { image: "check_tick_36.png" COMP; size: 35 35 40 40; }
-      image { image: "check_tick_45.png" COMP; size: 41 41 49 49; }
-      image { image: "check_tick_54.png" COMP; size: 50 50 99999 99999; }
+   images { set { name: "check16_ring_set"; // CHECK16
+      image { image: "check16_ring_12.png" COMP; size: 0 0 14 14; }
+      image { image: "check16_ring_16.png" COMP; size: 15 15 18 18; }
+      image { image: "check16_ring_20.png" COMP; size: 19 19 22 22; }
+      image { image: "check16_ring_24.png" COMP; size: 23 23 26 26; }
+      image { image: "check16_ring_28.png" COMP; size: 27 27 30 30; }
+      image { image: "check16_ring_32.png" COMP; size: 31 31 36 36; }
+      image { image: "check16_ring_40.png" COMP; size: 37 37 44 44; }
+      image { image: "check16_ring_48.png" COMP; size: 45 45 99999 99999; }
    } }
-   images { set { name: "radio_ring_set"; // PNG-SETS
-      image { image: "radio_ring_14.png" COMP; size: 0 0 16 16; }
-      image { image: "radio_ring_18.png" COMP; size: 17 17 20 20; }
-      image { image: "radio_ring_22.png" COMP; size: 21 21 24 24; }
-      image { image: "radio_ring_27.png" COMP; size: 25 25 29 29; }
-      image { image: "radio_ring_32.png" COMP; size: 30 30 34 34; }
-      image { image: "radio_ring_36.png" COMP; size: 35 35 40 40; }
-      image { image: "radio_ring_45.png" COMP; size: 41 41 49 49; }
-      image { image: "radio_ring_54.png" COMP; size: 50 50 99999 99999; }
+   images { set { name: "check16_tick_set"; // CHECK16
+      image { image: "check16_tick_12.png" COMP; size: 0 0 14 14; }
+      image { image: "check16_tick_16.png" COMP; size: 15 15 18 18; }
+      image { image: "check16_tick_20.png" COMP; size: 19 19 22 22; }
+      image { image: "check16_tick_24.png" COMP; size: 23 23 26 26; }
+      image { image: "check16_tick_28.png" COMP; size: 27 27 30 30; }
+      image { image: "check16_tick_32.png" COMP; size: 31 31 36 36; }
+      image { image: "check16_tick_40.png" COMP; size: 37 37 44 44; }
+      image { image: "check16_tick_48.png" COMP; size: 45 45 99999 99999; }
    } }
    images.image: "win_rounded_check.png" COMP;
    parts {
@@ -48,12 +48,12 @@ group { name: "e/widgets/check";
          clip_to: "ring_clip";
          scale: 1;
          description { state: "default" 0.0;
-            image.normal: "radio_ring_set";
+            image.normal: "check16_ring_set";
             color_class: ":fg";
             color: 255 255 255 170;
             align: 0.0 0.5;
-            min: 18 18;
-            max: 18 18;
+            min: 16 16;
+            max: 16 16;
             rel1.offset: 4 4;
             rel2.offset: 4 -5;
             rel2.relative: 0.0 1.0;
@@ -84,9 +84,9 @@ group { name: "e/widgets/check";
          scale: 1;
          description { state: "default" 0.0;
             rel.to: "base";
-            image.normal: "check_disc_set";
-            min: 18 18;
-            max: 18 18;
+            image.normal: "check16_disc_set";
+            min: 16 16;
+            max: 16 16;
             visible: 0;
             color_class: ":selected";
             fixed: 1 1;
@@ -107,9 +107,9 @@ group { name: "e/widgets/check";
          scale: 1;
          description { state: "default" 0.0;
             rel.to: "base";
-            image.normal: "check_tick_set";
-            min: 18 18;
-            max: 18 18;
+            image.normal: "check16_tick_set";
+            min: 16 16;
+            max: 16 16;
             visible: 0;
             color: 255 255 255 255;
             fixed: 1 1;
@@ -126,7 +126,7 @@ group { name: "e/widgets/check";
       part { name: "e.text.label"; type: TEXT;
          scale: 1;
          description { state: "default" 0.0;
-            rel1.offset: 4 4;
+            rel1.offset: 8 4;
             rel1.to_x: "base";
             rel1.relative: 1.0 0.0;
             rel2.offset: -5 -5;

@@ -118,7 +118,7 @@ fi
 # Compilar el tema
 # ---------------------------------------------------------------------------
 # Las imagenes del fondo animado se buscan en su propia carpeta (edje_cc admite varios -id)
-if edje_cc -id src -id "$BG_ANIM_DIR" -fd src -sd src src/default.edc -o "$OUTPUT"; then
+if edje_cc -id src -id src/ic/radio -id src/ic/check -id src/ic/slider -id "$BG_ANIM_DIR" -fd src -sd src src/default.edc -o "$OUTPUT"; then
     echo "¡Tema compilado con éxito: $OUTPUT!"
 else
     error "fallo la compilacion de $OUTPUT"

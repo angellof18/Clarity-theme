@@ -4,7 +4,6 @@ group { name: "elm/button/base/default";
    script {
       BUTTONMODE_SCRIPT
    }
-   images.image: "dark_button_bg.png" COMP;
    images.image: "my_button_normal.png" COMP;
    parts {
       part { name: "shadow"; mouse_events: 0;

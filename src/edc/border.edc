@@ -137,8 +137,6 @@ group { name: "e/widgets/border/volume";
 group { name: "e/widgets/border/default/border";
    /* WIN-BUTTONS */
    images {
-      image: "win_btn_rect.png" COMP;
-      image: "win_btn_close.png" COMP;
       image: "win_btn_close_tr2.png" COMP;
    }
    alias: "e/widgets/border/shaped/border";
@@ -152,7 +150,6 @@ group { name: "e/widgets/border/default/border";
    images.image: "win_shad_rounded.png" COMP;
    images.image: "win_rounded_top.png" COMP;
    images.image: "win_rounded_bottom.png" COMP;
-   images.image: "dark_button_bg.png" COMP;
    data.item: "shadow" "1";
    parts {
       part { name: "shadow_clip"; type: RECT; mouse_events: 0;

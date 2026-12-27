@@ -29,7 +29,6 @@ group { name: "elm/check/base/default"; // CHECK16 // GAP2
       image { image: "check16_tick_40.png" COMP; size: 37 37 44 44; }
       image { image: "check16_tick_48.png" COMP; size: 45 45 99999 99999; }
    } }
-   images.image: "win_rounded_check.png" COMP;
    script {
       BUTTONMODE_SCRIPT
    }

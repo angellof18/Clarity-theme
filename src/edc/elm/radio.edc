@@ -312,6 +312,7 @@ group { name: "elm/radio/base/default";
 }
 
 group { name: "elm/radio/base/plain";
+   images.image: "win_rounded_tab.png" COMP;
    alias: "elm/check/base/plain";
    script {
       public btmode;
@@ -319,6 +320,8 @@ group { name: "elm/radio/base/plain";
          new m1 = m & MASK;
          new d = m & DISABLE;
          new s = m & SELECTED;
+         if (s && !d) set_state(PART:"tint", "selected", 0.0);
+         else set_state(PART:"tint", "default", 0.0);
          if (s) {
             if (!d) {
                set_state(PART:"shadow", "selected", 0.0);
@@ -400,6 +403,7 @@ group { name: "elm/radio/base/plain";
             rel.to: "base";
             WIN_SHADOW_SMALL;
             color_class: "/shadow/normal/button";
+            visible: 0;
          }
          description { state: "selected" 0.0; inherit;
             image.border_scale_by: 0.1;
@@ -408,25 +412,39 @@ group { name: "elm/radio/base/plain";
             color_class: "/shadow/pressed/button";
          }
       }
-      rect { name: "base"; nomouse;
+      part { name: "base"; type: IMAGE; mouse_events: 0; // RADIO-BTN-FLAT
          scale: 1;
          desc { "default";
+            image.normal: "win_rounded_tab.png";
+            image.border: 9 9 9 9;
+            image.middle: SOLID;
             color_class: "/bg/normal/button";
             rel1.offset: 2 2;
             rel2.offset: -3 -3;
             offscale;
          }
          desc { "selected"; inherit;
-            color_class: "/bg/selected/button";
+            color_class: ":selected";
+            color: 255 255 255 255;
             rel1.offset: 3 3;
             rel2.offset: -4 -4;
             offscale;
          }
          desc { "disabled"; inherit;
             color_class: "/bg/disabled/button";
+            color: 255 255 255 255;
+         }
+      }
+      part { name: "tint"; type: RECT; mouse_events: 0; // RADIO-BTN-ICON
+         description { state: "default" 0.0;
+            color_class: ":fg";
+         }
+         description { state: "selected" 0.0;
+            color: 255 255 255 255; // blanco: sin color_class
          }
       }
       part { name: "clip"; type: RECT;
+         clip_to: "tint";
          description { state: "default" 0.0;
          }
          description { state: "disabled" 0.0;
@@ -499,7 +517,7 @@ group { name: "elm/radio/base/plain";
          }
          description { state: "selected" 0.0;
             inherit: "visible" 0.0;
-            color_class: "/fg/selected/button";
+            color_class: "/fg/normal/button";
          }
          description { state: "disabled_visible" 0.0;
             inherit: "default" 0.0;
@@ -523,9 +541,7 @@ group { name: "elm/radio/base/plain";
             visible: 0;
          }
          desc { "selected"; inherit;
-           min: 0 5;
-           color: 255 255 255 255; // no cc
-           visible: 1;
+           visible: 0;
          }
       }
       part { name: "event"; type: RECT;
@@ -618,6 +634,7 @@ group { name: "elm/radio/base/plain";
 }
 
 group { name: "elm/radio/base/icon";
+   images.image: "win_rounded_tab.png" COMP;
    alias: "elm/check/base/icon";
    script {
       public btmode;
@@ -625,6 +642,8 @@ group { name: "elm/radio/base/icon";
          new m1 = m & MASK;
          new d = m & DISABLE;
          new s = m & SELECTED;
+         if (s && !d) set_state(PART:"tint", "selected", 0.0);
+         else set_state(PART:"tint", "default", 0.0);
          if (s) {
             if (!d) {
                set_state(PART:"shadow", "selected", 0.0);
@@ -706,6 +725,7 @@ group { name: "elm/radio/base/icon";
             rel.to: "base";
             WIN_SHADOW_SMALL;
             color_class: "/shadow/normal/button";
+            visible: 0;
          }
          description { state: "selected" 0.0; inherit;
             image.border_scale_by: 0.1;
@@ -714,25 +734,39 @@ group { name: "elm/radio/base/icon";
             color_class: "/shadow/pressed/button";
          }
       }
-      rect { name: "base"; nomouse;
+      part { name: "base"; type: IMAGE; mouse_events: 0; // RADIO-BTN-FLAT
          scale: 1;
          desc { "default";
+            image.normal: "win_rounded_tab.png";
+            image.border: 9 9 9 9;
+            image.middle: SOLID;
             color_class: "/bg/normal/button";
             rel1.offset: 2 2;
             rel2.offset: -3 -3;
             offscale;
          }
          desc { "selected"; inherit;
-            color_class: "/bg/selected/button";
+            color_class: ":selected";
+            color: 255 255 255 255;
             rel1.offset: 3 3;
             rel2.offset: -4 -4;
             offscale;
          }
          desc { "disabled"; inherit;
             color_class: "/bg/disabled/button";
+            color: 255 255 255 255;
+         }
+      }
+      part { name: "tint"; type: RECT; mouse_events: 0; // RADIO-BTN-ICON
+         description { state: "default" 0.0;
+            color_class: ":fg";
+         }
+         description { state: "selected" 0.0;
+            color: 255 255 255 255; // blanco: sin color_class
          }
       }
       part { name: "clip"; type: RECT;
+         clip_to: "tint";
          description { state: "default" 0.0;
          }
          description { state: "disabled" 0.0;
@@ -806,7 +840,7 @@ group { name: "elm/radio/base/icon";
          }
          description { state: "selected" 0.0;
             inherit: "visible" 0.0;
-            color_class: "/fg/selected/button";
+            color_class: "/fg/normal/button";
          }
          description { state: "disabled_visible" 0.0;
             inherit: "default" 0.0;
@@ -830,9 +864,7 @@ group { name: "elm/radio/base/icon";
             visible: 0;
          }
          desc { "selected"; inherit;
-           min: 0 5;
-           color: 255 255 255 255; // no cc
-           visible: 1;
+           visible: 0;
          }
       }
       part { name: "event"; type: RECT;
